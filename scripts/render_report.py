@@ -1,4 +1,4 @@
-"""Render the seven sections of REPORT.md with ReportLab 4.4.9.
+"""Render the nine sections of REPORT.md with ReportLab 4.4.9.
 
 The numerical illustrations use only the proved table and the two agreement
 differences. This optional typesetting step is independent of proof checking.
@@ -206,7 +206,7 @@ def table(c: Canvas, block: str, y: float) -> float:
     return y - 13
 
 
-def frame(c: Canvas, n: int) -> None:
+def frame(c: Canvas, n: int, pages: int) -> None:
     c.setFillColor(PAPER)
     c.rect(0, 0, WIDTH, HEIGHT, fill=1, stroke=0)
     c.setStrokeColor(TEAL)
@@ -222,7 +222,9 @@ def frame(c: Canvas, n: int) -> None:
     c.drawString(LEFT + 31, HEIGHT - 41, "DEEPROOTS")
     c.setFont("Helvetica", 9)
     c.drawRightString(
-        LEFT + W, HEIGHT - 41, "MATHEMATICAL NOTE  01     /     16 DEC 2026"
+        LEFT + W,
+        HEIGHT - 41,
+        "MATHEMATICAL NOTE  01    /    REVISED    /    16 DEC 2026",
     )
     c.setStrokeColor(LINE)
     c.setLineWidth(0.65)
@@ -232,7 +234,7 @@ def frame(c: Canvas, n: int) -> None:
     c.setFont("Helvetica", 9)
     c.drawString(LEFT, 30, "github.com/Shagai/DeepRoots")
     c.linkURL(REPO, (LEFT, 25, LEFT + 128, 40), relative=0, thickness=0)
-    c.drawRightString(LEFT + W, 30, f"LEAN 4.28.0      /      {n:02}   OF   07")
+    c.drawRightString(LEFT + W, 30, f"LEAN 4.28.0      /      {n:02}   OF   {pages:02}")
 
 
 def body(
@@ -332,8 +334,8 @@ def report(art: dict[str, Drawing]) -> bytes:
     front, *sections = text.split("\n## ")
     title, subtitle, _ = front.strip().split("\n\n")
     title, subtitle = title.removeprefix("# "), subtitle.strip("*")
-    if len(sections) != 7:
-        raise ValueError("Expected seven sections")
+    if len(sections) != 9:
+        raise ValueError("Expected nine sections")
     # Use the note's issue date as the reproducible PDF timestamp.
     issue = datetime(2026, 12, 16, tzinfo=timezone.utc)
     os.environ["SOURCE_DATE_EPOCH"] = str(int(issue.timestamp()))
@@ -343,10 +345,10 @@ def report(art: dict[str, Drawing]) -> bytes:
     c.setAuthor("DeepRoots")
     c.setSubject(subtitle)
     c.setCreator("DeepRoots / scripts/render_report.py")
-    sizes = [12.0, 12.4, 12.5, 11.9, 12.4, 12.0, 12.3]
+    sizes = [12.0, 12.4, 11.9, 11.4, 12.4, 12.0, 11.7, 11.8, 10.8]
     overflow = False
     for n, (section, size) in enumerate(zip(sections, sizes, strict=True), 1):
-        frame(c, n)
+        frame(c, n, len(sections))
         bottom = body(c, n, title, subtitle, section, art, size)
         print(f"Page {n} ends {bottom - 47:.1f} pt above the footer")
         if bottom < 57:

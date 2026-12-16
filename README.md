@@ -1,8 +1,12 @@
 # DeepRoots · Three histories, one distribution
 
-**How much can final observations tell us about the history that produced them?** This repository contains a Lean 4 proof and a seven-page mathematical note on inheritance, contact and identifiability.
+**How much can final observations tell us about the history that produced them?** This repository contains a Lean 4 proof and a nine-page mathematical note on inheritance, contact and identifiability.
 
 [Read the report](REPORT.md) · [PDF with figures](report.pdf) · [Main theorem](DeepRoots.lean) · [Check the proof](#check-the-proof)
+
+**What is established?** The statistical bound follows from [Steel and Székely (1999), Theorem 2](https://doi.org/10.1007/BF01609880). [Mitchell, Sumner and Holland (2018), Figure 3](https://doi.org/10.1093/sysbio/syy038) give a three-way evolutionary example in a different model. [Mathlib](https://github.com/leanprover-community/mathlib4/blob/d5ebaafbfcd6327140b67d2668f3d22b9913366b/Mathlib/Probability/Decision/Risk/Basic.lean#L129-L132) already contains a general theorem on optimal risk for identical observation laws.
+
+**What DeepRoots adds.** We give a worked five-position construction and a Lean proof of its observable equivalence, decision bounds and sensitivity to earlier readings. The revised note gives a separate algebraic comparison in Section 8 and the sources in Section 9. The [original proof](https://github.com/Shagai/DeepRoots/tree/9a5b6b20c227c0a4faf6005a07add3a61d152669ace215ac4c5e7a02a19d7571) is unchanged. We claim no priority for this particular example.
 
 ## The result
 
@@ -78,4 +82,4 @@ Omit `--check` to regenerate the PDF and SVG files. The byte comparison is sensi
 
 ### Citation
 
-DeepRoots (2026). *Three histories, one distribution. A limit on distinguishing inheritance from contact.* Mathematical note 01, 16 December. Cite the commit you checked and the theorem `DeepRoots.identifiability_limit`. This is an AI-assisted mathematical example with internal checks. It has no claim of priority or external peer review.
+DeepRoots (2026). *Three histories, one distribution. A limit on distinguishing inheritance from contact.* Mathematical note 01, revised edition, 16 December. Cite the commit you checked and the theorem `DeepRoots.identifiability_limit`. This is an AI-assisted mathematical example with internal checks. It has no claim of priority or external peer review.
