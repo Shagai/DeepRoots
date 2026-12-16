@@ -1,0 +1,4 @@
+# Optional PDF and SVG rendering only. No Python packages are needed for the proof.
+reportlab==4.4.9
+pillow==13.0.0
+charset-normalizer==3.5.3
