@@ -1,0 +1,16 @@
+name = "pairs_rates"
+version = "0.6.0"
+defaultTargets = ["Three"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Three"

@@ -1,0 +1,676 @@
+% DeepRoots working paper. Rebuild with render.py.
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[scaled=0.97]{sourcesanspro}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,graphicx,array,tabularx,enumitem,xcolor,fancyhdr}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{rust}{HTML}{A14429}
+\definecolor{subtle}{HTML}{435B6C}
+\definecolor{edge}{HTML}{B4C8CD}
+\definecolor{wash}{HTML}{EAF4F2}
+\hypersetup{pdftitle={When Pairs Reveal Groups but Hide Rates},
+ pdfauthor={DeepRoots research project},pdfsubject={Identifiability and finite-sample discrimination},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{1em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sm}[1]{{\sffamily\small\color{subtle}#1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\statement}[2]{\par\addvspace{3pt}\begingroup\setlength{\fboxsep}{9pt}%
+ \noindent\colorbox{wash}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\key{#1}\enspace #2}}%
+ \par\endgroup\addvspace{4pt}}
+\newcommand{\band}[1]{\par{\sffamily\bfseries\footnotesize\color{teal}\MakeUppercase{#1}}\par}
+\newcommand{\partpage}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}\label{#1}%
+ \band{#3}\vspace{1pt}{\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\bottom}[1]{\vfill\hrule height 0.35pt\relax\smallskip{\sffamily\small\color{subtle}#1\par}}
+\newcommand{\ns}[1]{\texttt{#1}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\pr}[1]{\textup{(\ref{#1})}}
+\newcommand{\sig}{\sigma}
+\newcommand{\df}{\mathrm{d}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\real}{\mathbb R}
+\newcommand{\Om}{\mathcal{W}}
+\newcommand{\err}{\mathcal R}
+\renewcommand{\arraystretch}{1.2}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=17pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}DeepRoots\enspace\textcolor{teal}{/}\enspace Mathematical studies}
+\fancyhead[R]{\sffamily\small\color{rust}Working paper\quad 21 December 2026}
+\fancyfoot[L]{\sffamily\small\color{subtle}When Pairs Reveal Groups but Hide Rates}
+\fancyfoot[R]{\sffamily\small\color{subtle}v0.6 \quad\textcolor{teal}{/}\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{When Pairs Reveal Groups but Hide Rates}{start}
+\band{Probability \quad / \quad Identification \quad / \quad Finite samples}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{34}{36}\selectfont When Pairs Reveal Groups\\[2pt] but Hide Rates\par}
+\vspace{6pt}
+{\sffamily\fontsize{15}{18}\selectfont\color{subtle}Three sites, two noisy readings and a sharp distinction\\
+between knowing a distribution and learning from a sample\par}
+\vspace{14pt}
+\strong{DeepRoots research project}\hfill\sm{Probability and statistics}
+\par\smallskip\hrule height .6pt\medskip
+\sub{Abstract}
+Can the same observations tell us which sites share a source while leaving the rates of transmission unknown? We study a labelled binary experiment with a known reference. Each of the other two sites yields a final sign and one report that may refer to the wrong time and may reverse the sign. At most one site can copy the realized reference final.
+
+All ten pair moments determine the source partition. We give necessary and sufficient conditions, at every admissible parameter point, for the full law to determine the three switch and two copy probabilities. Whenever uniqueness fails, an interval of reference rates gives exactly the same observations. A single additional contrast of fourth moments recovers the full law from the pairs, although no fixed individual fourth product does so everywhere.
+
+Two identifiable designs agree on every marginal through order three. An optimal equal-prior test needs \textbf{5,918,376} independent complete draws to bring their average error down to 5\%. A family that scales both early weights by $\epsilon$ with late weights fixed requires order $\epsilon^{-4}$ draws at fixed error while the two reference rates stay $1/6$ apart. We also examine dependent errors and a second copy recipient separately.
+
+\statement{Scope.}{The observations are artificial signs. The calculation supplies no sampling unit for natural language and no evidence for or against any historical relationship. The large integers describe two specified distributions.}
+
+\sub{How to read the paper}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\key{Model and proof} & \hyperref[experiment]{The experiment} · \hyperref[groups]{Grouping} · \hyperref[contrast]{One contrast} · \hyperref[scale]{All four cases}\\
+\key{Worked comparison} & \hyperref[examples]{Exact examples} · \hyperref[risk]{Testing} · \hyperref[budget]{Weak readings} · \hyperref[numbers]{Minimum sample sizes}\\
+\key{Verification} & \hyperref[computation]{Numerical certificate} · \hyperref[dependence]{Sensitivity} · \hyperref[credit]{Attribution} · \hyperref[replay]{Replay}\\
+\end{tabularx}
+\bottom{AI-assisted mathematical research. Internally checked. No external peer review or claim of priority.}
+
+\partpage{experiment}{What one draw contains}{01 \quad Model}
+A \emph{site} is a labelled position $i\in\{1,2,3\}$. A partition of the three sites assigns sites in the same block a common fair sign. Site 1 is the known reference. Write $D$ for its block sign and $P_i$ for the block sign at site $i$. A site $i=2,3$ with $P_i$ from the reference block is a \emph{member}. All other sites besides the reference are \emph{outsiders}. Sharing concerns the source, even if two independent signs happen to agree.
+
+\sub{Signs and switches}
+Give site $i$ a fair baseline $Z_i$ and a switch of probability $r_i\in(0,1)$. Put $x=r_1$. If the switch is on, the early and pre-copy signs are $(X_i,G_i)=(P_i,D)$. Otherwise $(X_i,G_i)=(Z_i,Z_i)$. Thus the two times use the \emph{same} switch and baseline. The reference final is $R=G_1$.
+
+For $i=2,3$, set $F_i=R$ with probability $t_i\in[0,1)$ and $F_i=G_i$ otherwise. Assume $t_2t_3=0$. Call $i$ ordinary if $t_i=0$ and a recipient if $t_i>0$, even on a draw without copying. The reading is of $X_i$ with probability $u_i\in(0,1]$ and of the post-copy $F_i$ otherwise. A sign reversal of probability $e_i\in[0,1]\setminus\{1/2\}$ then gives $\widetilde Y_i$. All source signs, baselines and random flags are independent except for the stated reuse of variables.
+
+\begin{center}\includegraphics[width=.975\linewidth]{draw.pdf}\end{center}
+\sm{\textbf{Figure 1.} The two outputs at a nonreference site are shaded green. The copy uses the realized $R$, which can differ from $D$. The two baseline branches use the same sign.}
+
+\sub{The target and the nuisance parameters}
+We observe $(R,F_2,F_3,\widetilde Y_2,\widetilde Y_3)$. At a given point ask whether \emph{all} admissible points giving the same 32 labelled probabilities agree on the physical rates
+\[
+                 (x,r_2,r_3,t_2,t_3).
+\]
+The rival may vary the partition, timing, error rates, recipient and physical rates. In particular zero copying in the true mechanism permits positive-copy rivals. We do not require every timing or error probability to be unique.
+
+Put $\sigma_i=\sgn(1-2e_i)$, $Y_i=\sigma_i\widetilde Y_i$, $q_i=|1-2e_i|$, $c_i=q_i(1-u_i)$ and $d_i=q_i u_i$. These channel weights satisfy $c_i\ge0$, $d_i>0$ and $q_i=c_i+d_i\le1$. Conversely $u_i=d_i/q_i$ and $e_i=(1-\sigma_i q_i)/2$. Both error orientations are allowed.
+
+\partpage{groups}{Reading the partition from pairs}{02 \quad Identification}
+\statement{Theorem 1.}{The pair moments identify the labelled partition, both error orientations and whether either member receives a positive copy. Outside the shared-outsider case they determine the entire observation law.}
+For $i=2,3$ let $j$ denote the other nonreference site. Set
+\[
+ s_i=(1-t_i)r_i,\quad \ell_i=(1-t_i)(1-r_i),\quad
+ m_i=t_iR+s_iD,\qquad n_i=t_iR+(1-t_i)D .
+\]
+Given $D,R$ and the shared outsider source $H$ if present, the pairs $(F_i,Y_i)$ are independent across sites. Use $p_i=D$ for a member, $H$ for a shared outsider, and 0 for a private averaged source. Write $\E_*$ for this conditional expectation. Splitting on the switch gives
+\begin{equation}\label{eq:conditional}
+ \E_* F_i=m_i,\quad
+ \E_*Y_i=c_i m_i+d_i r_i p_i,\quad
+ \E_*[F_iY_i]=c_i+d_i(\ell_i+r_i n_i p_i).
+\end{equation}
+The inactive baseline cancels against itself only if uncopied. In particular $A_i=\E[F_iY_i]>0$ since a member has $\E[n_i D]=1-t_i+t_ix>0$ and an outsider's active term averages to zero. Thus $\sigma_i$ is the sign of $\E[F_i\widetilde Y_i]$.
+
+Define $B_i=\E[RF_i]=t_i+xs_i$, $k=\E[F_2F_3]$, $L_i=\E[RY_i]$ and $O_i=\E[F_jY_i]$. Then $0<B_i<1$ and $C=k-B_2B_3=(1-x^2)s_2s_3>0$, using $\E[D\mid R]=xR$.
+
+\sub{A local test before the sharing test}
+At a member put $K_i=d_it_i/(1-t_i)$. The last two means in \pr{eq:conditional} become $(q_i+K_i)m_i-K_iR$ and $q_i-K_i+K_i Rm_i$. At an outsider, averaging out its source gives $c_i m_i$ and $A_i=c_i+a_i$ with $a_i=d_i\ell_i$. Hence
+\[
+\begin{array}{lcc}
+\toprule
+& B_iA_i-L_i & L_i k-B_i O_i\\ \midrule
+\text{member} & K_i(1-B_i)^2 & -K_i C\\
+\text{outsider} & B_i a_i>0 & 0\\ \bottomrule
+\end{array}
+\]
+The rows are disjoint even at $K_i=0$. Recover $K_i$ and $q_i=A_i+K_i(1-B_i)$ at a member, or $c_i=L_i/B_i$ and $a_i=A_i-c_i$ at an outsider. Only for two outsiders form
+\begin{equation}\label{eq:m}
+ M=\E[Y_2Y_3]-c_2c_3 k=\ind_{\{\text{shared}\}}\,d_2d_3r_2r_3 .
+\end{equation}
+The shared source has mean zero and square one. Thus $M>0$ exactly for sharing.
+
+When there is no shared outsider source, conditional cell probabilities are affine in $m_i$ given $D,R$. Indeed they are $(1+f\E_*F_i+y\E_*Y_i+fy\E_*[F_iY_i])/4$. Multiply over sites and average given $R$. Only $\E[m_i\mid R]=B_iR$ and $\E[m_2m_3\mid R]=k$ are needed. Since $R$ is fair, this determines every cell and proves the theorem. \hfill$\square$
+
+\partpage{contrast}{One additional number determines the law}{03 \quad Identification}
+\statement{Theorem 2.}{Add the mean of $R(F_2-F_3)\widetilde Y_2\widetilde Y_3$ to the ten raw pair moments. Equality of these eleven numbers is equivalent to equality of the complete law. With shared outsiders the physical rates are then unique.}
+By Theorem 1 the readings can be oriented. The mean of the oriented contrast equals the raw mean times $\sigma_2\sigma_3$. We need only consider two outsiders sharing $H$. Define
+\[
+ J_i=x+(1-x)t_i,\quad Q=1-(1-x)(t_2+t_3),\quad
+ (D_0,D_2,D_3,D_{23})=\E[Y_2Y_3(1,RF_2,RF_3,F_2F_3)].
+\]
+Use the subscripted $D$'s for numbers, distinct from the source $D$. Expanding \pr{eq:conditional} across sites gives
+\begin{equation}\label{eq:uv}
+ (D_0,D_2,D_3,D_{23})
+ =\underbrace{(c_2c_3k,A_2c_3B_3,A_3c_2B_2,A_2A_3)}_{U}
+ +M\underbrace{(1,J_2,J_3,Q)}_{V}.
+\end{equation}
+Terms with one $H$ vanish. The common $H^2$ term has coefficient $M$ from \pr{eq:m}. Its other factors are $1$, $\E[Rn_i]$ and $\E[n_2n_3]$. The last is $Q$ because at most one site copies. In particular
+\[
+              \delta=\frac{D_2-D_3-(U_2-U_3)}{M}=J_2-J_3.
+\]
+If $\delta\ge0$, take $(i,j)=(2,3)$. Otherwise take $(3,2)$. Then $t_j=0$ and $h=|\delta|=(1-x)t_i$. If $h=0$ both rates vanish. Since $B_j=x r_j$ and $k=r_j[(1-t_i)r_i+t_i x]$, elimination yields
+\begin{equation}\label{eq:x}
+                   k x^2 + h B_j(1+x)=B_i B_j .
+\end{equation}
+Here $k>B_2B_3>0$, so the left side increases strictly on $(0,1)$. A root exists by construction. This fixes $x$, $t_i=h/(1-x)$ and $r_l=(B_l-t_l)/[(1-t_l)x]$ for $l=2,3$. Then $d_l=a_l/\ell_l$ restores each channel. The entire law follows. Equality of laws clearly forces equality of the eleven measurements. \hfill$\square$
+
+\sub{Two ways to measure the contrast}
+If both $D_2,D_3$ are supplied separately, each $J_i=(D_i-U_i)/M$ is available. The simpler inverse $x=\min_i J_i$ works because one $t_i$ vanishes. The per-draw contrast takes values $-2,0,2$ and uses all five signs. Its mean can also be formed from two four-sign marginal distributions measured on separate samples from the same law. These operations need not be statistically equivalent with finite samples.
+\bottom{The count of eleven is a sufficiency statement. We give no lower bound on the total number of unrestricted statistics or on the cost of collecting them.}
+
+\partpage{scale}{Exactly when the rates are unique}{04 \quad Identification}
+\statement{Theorem 3.}{Against all admissible rivals, the physical vector is unique precisely in the cases below. Every other point has a one-sided open interval of distinct reference rates abutting $x$, each with an equivalent law and some positive copying.}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{.31\linewidth}L@{}}
+\toprule
+\key{Sites 2 and 3} & \key{Necessary and sufficient condition}\\
+\midrule
+Both members & $t_2=t_3=0$.\\
+Member $m$, outsider $o$ & $t_m>0$, $u_m=1$ and $q_o=1$.\\
+Separate outsiders & $q_2=q_3=1$.\\
+Shared outsiders & Always.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Here $q_i=1$ includes deterministic reversal. No extra restriction is placed on timing in the last two rows. Theorem 2 settles the shared case. In the other rows, preserving the partition, orientations and pair summaries on \pg{groups} is necessary and sufficient to preserve the law.
+
+\sub{One variable covers both possible recipients}
+Let $p$ be a potential recipient, $o$ the other site with $t_o=0$, $b=B_p$, $h=B_o$ and $x_0=\sqrt{B_2B_3/k}<1$. Use $v$ for the candidate reference rate. Solving the three final-pair equations gives
+\begin{equation}\label{eq:scale}
+ 0<v\le x_0,\qquad
+ r_o=\frac{h}{v},\quad t_p=b\frac{1-v^2/x_0^2}{1-v^2},\quad
+ r_p=\frac{b-t_p}{(1-t_p)v}.
+\end{equation}
+Indeed $k=r_o[(1-t_p)r_p+t_pv]$. These quantities satisfy $0\le t_p<b<1$ and $r_i>0$. The remaining switch restrictions are precisely $\ell_i>0$. Substitution gives
+\[
+ \ell_o=1-h/v,\qquad
+ \ell_p=1-b-(k/h-b)\frac{v}{1+v}.
+\]
+Write $z=1/v-1/x_0$ when $p=2$ and its negative when $p=3$. Then $v=(1/x_0+|z|)^{-1}$. At $z=0$ both labels give the same zero-copy vector if feasible. For all real $z$,
+\begin{align*}
+ \ell_2(z)&=1-B_2/x_0+B_2\phi(z),&
+ \ell_3(z)&=1-B_3/x_0+B_3\phi(-z),\\[-2pt]
+ \phi(w)&=\begin{cases}
+ w,& w\le0,\\
+ \dfrac{(1-x_0)w}{1+x_0+x_0w},&w>0.
+ \end{cases}
+\end{align*}
+Thus $\ell_2$ increases strictly and $\ell_3$ decreases strictly. Both are concave. Their joint positivity defines an open interval containing the actual $z$. It need not include zero. Distinct feasible $z$ give distinct physical vectors, even if they have opposite signs and equal magnitudes.
+
+\partpage{cases}{Which channel restrictions bind?}{05 \quad Identification}
+An alternative rate vector from \pr{eq:scale} must come with valid instruments that reproduce all observed summaries. Keeping the orientations fixed, the following conditions are exhaustive.
+
+\sub{Outsider}
+Keep $c_i,a_i$ and set $d_i=a_i/\ell_i$. Since $c_i<1$, feasibility is exactly
+\begin{equation}\label{eq:outsider}
+                         \ell_i\ge a_i/(1-c_i).
+\end{equation}
+Equality means $q_i=1$. As $z$ changes, this bound improves for one outsider and worsens for the other.
+
+\sub{Member}
+If $K_i=0$, positivity of $d_i$ forces $t_i=0$. Choose any $0<d_i\le q_i$. If $K_i>0$, keep $q_i,K_i$ and set $d_i=K_i(1-t_i)/t_i$. In each case put $c_i=q_i-d_i$. For a copied member feasibility is
+\begin{equation}\label{eq:member}
+                         t_i\ge K_i/(K_i+q_i).
+\end{equation}
+Equality means $u_i=1$. On a fixed positive branch, $t_p$ decreases strictly as $v$ increases by \pr{eq:scale}. All feasible weights give physical instruments by the inverse on \pg{experiment}.
+
+\sub{Proof of the three remaining rows}
+\strong{Two members.} If both are ordinary, both copy rates are forced to zero, so $v=x_0$. If one receives a positive copy, decrease $v$ slightly on that branch. This increases its copy rate, preserving \pr{eq:member}. The other member remains ordinary.
+
+\strong{One member.} If the member is ordinary, only the outsider may copy. Decrease $v$ slightly on the outsider branch, starting at zero copying if necessary. The outsider's retention increases, improving \pr{eq:outsider}. If the member receives a positive copy, its identity is fixed. Its bound puts an upper limit on $v$. The outsider's retention $1-B_o/v$ puts a lower limit on $v$. Binding both gives exactly one solution. If the outsider has slack, decrease $v$ slightly. If the outsider binds but the member has slack, increase $v$ slightly, keeping the copy positive.
+
+\strong{Separate outsiders.} Both \pr{eq:outsider} bounds binding pin $z$ by strict monotonicity in opposite directions. If either has slack, move $z$ slightly in the direction improving the other. The signed parametrization includes switching the recipient at an actual zero.
+
+All moves preserve the strict switch bounds locally. Each works for an adjacent interval. Choose a side avoiding $z=0$ in its interior. There $v$ is strictly monotone and continuous and one copy rate is positive. This proves the interval assertion and completes Theorem 3. \hfill$\square$
+\bottom{The decision is pointwise. Requiring all rivals to keep the same timing, copying recipient or zero-copy restriction could change it.}
+
+\partpage{examples}{Which fourth product should we record?}{06 \quad Exact examples}
+Simultaneously reversing all fair signs preserves the experiment and negates all five observations. Thus every odd product has mean zero. For any subset $I$ of observed coordinates $W$,
+\[
+         \Pp(W_l=w_l,\,l\in I)=2^{-|I|}\E\prod_{l\in I}(1+w_l W_l).
+\]
+Consequently pairs determine every three-coordinate marginal. This familiar symmetry fact \cite{mw,mutti} does not say which fourth moments can vary inside a restricted model.
+
+\sub{Two identifiable designs that agree through order three}
+All designs on this page have shared outsiders, $\sigma_i=1$ and $c_i=1/4$. Each row supplies all remaining parameters. Channel settings are obtained from \pg{experiment}.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& $x$ & $r_2$ & $r_3$ & $t_2$ & $t_3$ & $d_2$ & $d_3$\\\midrule
+A & $1/3$ & $3/11$ & $1/3$ & $0$ & $7/16$ & $9/32$ & $1/4$\\
+B & $1/2$ & $2/11$ & $1/2$ & $0$ & $1/3$ & $1/4$ & $9/32$\\
+\midrule
+C & $1/3$ & $3/5$ & $1/2$ & $3/8$ & $0$ & $1/3$ & $1/3$\\
+D & $1/2$ & $4/5$ & $1/3$ & $1/6$ & $0$ & $1/2$ & $1/4$\\
+S & $1/2$ & $1/4$ & $1/2$ & $1/7$ & $0$ & $7/18$ & $1/2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For A and B, $(B_2,B_3,k)=(1/11,1/2,1/11)$ and $(a_2,a_3,M)=(9/44,3/32,9/1408)$. Thus all pairs match. Yet $J_2$ changes from $1/3$ to $1/2$. By \pr{eq:uv}, $D_2$ changes from $166/2816$ to $169/2816$. Both laws identify their physical rates. This is an obstruction \emph{within} the model.
+
+\sub{Why a single fixed coordinate product can fail}
+\statement{Proposition 4.}{For each of the five square-free fourth products, there exist two valid points agreeing on that product's mean and all pairs, with different laws and physical rates.}
+In C and D the common summaries are $(B_2,B_3,k)=(1/2,1/6,1/4)$, $(a_2,a_3,M)=(1/12,1/6,1/30)$. Both have $J_2=7/12$. Only $D_3$ and $D_{23}$ change, each by $1/180$. Indeed each single-reading fourth moment $\E[RF_2F_3Y_i]$ is $A_iB_j$ by \pr{eq:conditional}. This disposes of those two choices and $D_2$. Swap sites 2 and 3 in both rows to dispose of $D_3$.
+
+For $D_{23}$ compare S with its site swap. Here $B_2=B_3=1/4$ and $a_2=a_3=1/4$. All pairs and $D_{23}$ agree by symmetry, but $D_2,D_3$ interchange and differ by $1/576$. This exhausts the five choices. \hfill$\square$
+
+Given the pairs, the two products defining $D_2,D_3$ suffice by Theorem 2 and are minimal in this class. One \emph{contrast} suffices by Theorem 2. The examples depend on the chosen product.
+
+\partpage{risk}{A sample can hide a population difference}{07 \quad Testing}
+Select A or B once with probability $1/2$ each. Under that same choice take $n$ independent draws. Each draw resamples the latent signs and all flags. The two laws are known. A wrong choice costs one. No estimation of unknown parameters or priors is included in this comparison.
+
+\sub{Optimal average error}
+Let $p_i,b_i$ be the cell probabilities under A and B respectively. For a sequence $w$ write $P_w=\prod p_{w_j}$ and $Q_w=\prod b_{w_j}$. Choosing A contributes $Q_w/2$ and choosing B contributes $P_w/2$. Randomization gives a convex combination. Choose B at a tie. Thus, with $\TV(P,Q)=\frac12\sum_w |P_w-Q_w|$,
+\begin{equation}\label{eq:risk}
+                 \err_n=\tfrac12\sum_w\min(P_w,Q_w)
+                  =\tfrac12(1-\TV(P,Q)).
+\end{equation}
+This is the classical likelihood comparison \cite{medlock}. Compare three observation rules.
+
+\strong{A prescribed subset of at most three coordinates per draw.}
+All such marginal laws agree. Their products agree too, even if the prescribed subset varies from draw to draw. The error stays $1/2$. This does not cover multiple summaries on the same draw. Recording both $RF_2$ and $Y_2Y_3$ jointly reveals their product $Z=RF_2Y_2Y_3$.
+
+\strong{Only the sign $Z$.} The probabilities of $+1$ are $2982/5632$ and $2985/5632$, respectively. The one-draw total variation is $3/5632$ and the risk is $5629/11264$.
+
+\strong{All five signs.} The total variation and risk are the same on one draw. The cell formula on \pg{budget} implies $Z_i(b_i-p_i)\ge0$ at each cell. Thus a decision using $Z$ alone attains the optimum. On tied cells the full rule may choose differently.
+
+\sub{Full vectors beat $Z$ for every $n\ge2$}
+Number cells from 0, assigning the bits of weights $1,2,4,8,16$ to the five signs in their displayed order, one for $+1$. Selected exact probabilities, in units of $1/180224$, are
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Cell} &0&11&3&1\\ \midrule
+ Z&+&-&+&-\\
+ \text{A}&17884&5948&2244&5855\\
+ \text{B}&17896&5948&2244&5852\\
+\bottomrule
+\end{array}
+\]
+Sequences $(0,11)$ and $(3,1)$ give the same sign sequence $(+,-)$, yet the first strictly favors B and the second A. Append any number of copies of cell 3 to each. Both sequences remain possible. A product-only rule must incur a strict loss on at least one, and cannot improve on \pr{eq:risk} elsewhere. The full vector therefore strictly improves the optimum for every $n\ge2$.
+
+\partpage{budget}{No fixed sample size works uniformly}{08 \quad Testing}
+\statement{Theorem 5.}{In A and B multiply $d_2$ by $s$ and $d_3$ by $t$, where $0<s,t\le1$, leaving both late weights fixed. At any fixed average error target $0<\alpha<1/2$, the minimum number of full draws has order $(st)^{-2}$. Both laws remain individually identifiable.}
+Both gains stay above $1/4$. This changes both timing and gain, while the reference rates stay $1/3$ and $1/2$. The outsider summaries $a_2,a_3$ scale by $s,t$ and $M$ scales by $st$ in both laws. The two laws still agree on every subset of at most three signs. In \pr{eq:uv} the differences in $D_2,D_3,D_{23}$ are $\Delta,\Delta/4,3\Delta/4$ for $\Delta=3st/2816$. Expanding the cell indicators gives the exact difference at $(R,f,g,y,z)$,
+\begin{equation}\label{eq:cell}
+                b_i-p_i=\frac{\Delta}{32}
+                  (Rf+Rg/4+3fg/4)yz.
+\end{equation}
+Multiplying the bracket by $Rf$ gives $1+fg/4+3Rg/4\ge0$. Therefore $\TV(p,b)=\Delta/2$. Orthogonality of distinct sign products under uniform summation gives $\sum_i(b_i-p_i)^2=13\Delta^2/256$.
+
+\sub{A lower bound on every cell}
+In each design the two sites are both inactive and uncopied with probability $\ell_2\ell_3=3/11$. On that event the three finals are independent fair signs. Each report flips its final with probability $(1-q_i)/2$. One gain is at most $17/32$ and the other at most $1/2$. Thus every cell has probability at least $(3/11)(1/8)(15/64)(1/4)=45/22528>1/512$. The Lean proof instead checks the four corners of the bilinear cell probabilities.
+
+\sub{Passing to $n$ draws}
+Let $\rho=\sum_i\sqrt{p_i b_i}$. The affinity of the products is $\rho^n$. The smaller mass is bounded by the geometric mean. Cauchy--Schwarz applied to the roots of the minima and maxima gives $\rho^{2n}\le 1-\TV(P,Q)^2$ \cite{mao}. Hence
+\[
+          \frac{1-\sqrt{1-\rho^{2n}}}{2}\le\err_n\le\frac{\rho^n}{2}.
+\]
+At one draw $1-\rho\ge\TV(p,b)^2/2=\Delta^2/8$. Also
+\[
+ 1-\rho=\frac12\sum_i\frac{(b_i-p_i)^2}{(\sqrt{p_i}+\sqrt{b_i})^2}
+ \le64\sum_i(b_i-p_i)^2=13\Delta^2/4.
+\]
+Use $1-\rho^{2n}\le 2n(1-\rho)$ and $\rho^n\le[1+n(1-\rho)]^{-1}$ by Bernoulli's inequality. The minimum $n_\alpha$ therefore satisfies
+\[
+ \frac{2(1-2\alpha)^2}{13\Delta^2}\ \le\ n_\alpha\
+ \le\ \left\lceil \frac{8}{\Delta^2}\left(\frac{1}{2\alpha}-1\right)\right\rceil .
+\]
+Taking $s=t=\epsilon$ proves the inverse fourth-power claim. No finite uniform budget is possible even with a fixed gap in the reference rates. \hfill$\square$
+
+\partpage{numbers}{How many observations suffice?}{09 \quad Finite-sample certificate}
+Return to the original A and B, so $s=t=1$. An optimal rule can always ignore an extra draw. To prove the first sufficient integer it therefore suffices to enclose the risk at two adjacent sample sizes.
+
+\begin{center}\includegraphics[width=.99\linewidth]{cost.pdf}\end{center}
+\sm{\textbf{Figure 2.} Minimum number of independent draws for a specified average probability of error. Both alternatives are fully specified in advance. More than one sign can carry information about the strength of evidence, even when the one-draw decisions coincide.}
+
+\sub{Decisive bounds}
+Each entry on the left of a threshold is a strict lower bound on the error at $n-1$. Each entry on its right is a strict upper bound at $n$. The displayed decimals are rounded further outward from the portable check. The targets are met without relying on rounded point estimates.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Observation & Target & $\err_{n-1}$ exceeds & Minimum $n$ & $\err_n$ below\\
+\midrule
+All signs & 10\% & 0.10000002255 & \textbf{3,592,694} & 0.09999999139\\
+All signs & 5\% & 0.05000001123 & \textbf{5,918,376} & 0.04999999704\\
+Only $Z$ & 10\% & 0.10000000648 & \textbf{5,767,873} & 0.09999996970\\
+Only $Z$ & 5\% & 0.05000000099 & \textbf{9,501,627} & 0.04999999329\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\statement{What the target means.}{At $n=9{,}501{,}627$ choose B for at least $5{,}033{,}400$ positive products. The error given B is between $0.0500175087$ and $0.0500175088$. A bound on the average with equal priors can allow one of its two terms to exceed the target.}
+
+\sub{What the calculation establishes}
+These are deterministic enclosures for two simple hypotheses. Their widths measure rounding and truncation uncertainty. There are no observed samples, confidence intervals, fitted parameters or assumptions about the number of independent observations available in any particular application.
+
+The two-sided analytical bounds on \pg{budget} alone would leave a wide range for the required $n$. The following calculation instead evaluates \pr{eq:risk} directly, allowing a controlled remainder. It uses Python integer arithmetic outside the Lean proof. Deterministic approximation of product total variation has an existing general literature \cite{feng}. We give a check for these particular probabilities.
+
+\partpage{computation}{Evaluating an overlap without sampling}{10 \quad Finite-sample certificate}
+\sub{Product sign}
+Write $p=2982/5632$, $b=2985/5632$, $a=\log((1-p)/(1-b))$ and $c=\log(b/p)$. For $k$ positive products the log likelihood ratio is $kc-(n-k)a$. At positive $n$ an exact tie is impossible. After multiplying by $5632^n$ the numerator under A is even and that under B is odd. Enclose $na/(a+c)$ strictly between the same two integers and set $k_*=\lceil na/(a+c)\rceil$. For $X_v\sim\mathrm{Bin}(n,v)$,
+\[
+               2\err_n=\Pp(X_p\ge k_*)+\Pp(X_b<k_*).
+\]
+For each $v$ divide every probability by the mass at $k_*$. The central term becomes one. Sum outwards using the ratios $(n-k)v/[(k+1)(1-v)]$ going up and $k(1-v)/[(n-k+1)v]$ going down. Normalize by the sum of both sides, counting $k_*$ once. Each ratio decreases along its walk. After the ratio drops to at most one, a remaining tail is bounded by $n$ times the last term. Stop early only with that charge and an upper term below $2^{-115}$.
+
+\sub{Full vector}
+Merge each cell with its global negative. The 16 resulting probabilities $p_i,b_i$ have the same likelihood ratios as the original cells. Write $z_i=\sqrt{p_i b_i}$ and $x_i=\log(b_i/p_i)$. For a sequence $w$ let $S_w=\sum_j x_{w_j}$ and $z_w=\prod_j z_{w_j}$. Then
+\[
+                 \min(P_w,Q_w)=z_w f(S_w),\qquad f(s)=e^{-|s|/2}.
+\]
+Set $T=80$. Replace $f$ by $K_T(s)=\sum_{l\in\mathbb Z} f(s+lT)$, calling the new risk $\err_n'$. For $l>0$, $f(s\pm lT)\le e^{-lT/2}e^{\mp s/2}$. The sums of $z_w e^{\pm S_w/2}$ each equal one. Therefore
+\begin{equation}\label{eq:alias}
+                  0\le\err_n'-\err_n\le\frac{e^{-T/2}}{1-e^{-T/2}} .
+\end{equation}
+The translates converge uniformly on a period. Integrating the two exponential halves gives the Fourier coefficients $c_m=T/(T^2/4+4\pi^2m^2)$. Their absolute sum is finite. The resulting series equals $K_T$ by uniqueness for continuous periodic functions, for example by convergence of the Fejér means \cite{stroock}. Independence now gives
+\begin{equation}\label{eq:series}
+ \err_n'=\tfrac12 c_0\Phi_0^n+\sum_{m\ge1} c_m\Re(\Phi_m^n),\qquad
+ \Phi_m=\sum_i z_i e^{2\pi\mathrm{i}m x_i/T}.
+\end{equation}
+Opposite frequencies pair. We retain $0\le m<4096$ and bound all later phase returns.
+
+\sub{An earlier form of the kernel}
+Write $X=\log(Q/P)$ under $P$ for the whole sequence. Integrating the two halves of $f$ and applying Fourier inversion gives
+\[
+  \err_n=\frac1{2\pi}\int_0^\infty
+       \frac{\Re\E_P[e^{(\mathrm{i}u+1/2)X}]}{u^2+1/4}\,du.
+\]
+This is the half-shift formula in \cite[Eq.~(4.57)]{schmelzle}, credited there to Lewis \cite{lewis}. With unit spot and strike and no discount, $\E_P[(e^X-1)_+]$ is total variation. Half the complementary term gives the display. Spacing $2\pi/T$ with half weight at zero gives \pr{eq:series}. Its discretization error is bounded separately in \pr{eq:alias}.
+
+\partpage{tail}{Controlling the high frequencies}{11 \quad Finite-sample certificate}
+Set $K=4096$, $L=2^{24}$ and $n_0=3{,}500{,}000$. All four full-vector evaluations have $n\ge n_0$. Write $\theta_i=x_i/T$ and let $\|u\|$ denote the distance to the nearest integer. For $j\ne0$, expanding the squared modulus and retaining one pair gives
+\[
+ |\Phi_m|^2\le 1-4z_0z_j\sin^2(\pi m(\theta_j-\theta_0))
+       \le 1-16z_0z_j\|m(\theta_j-\theta_0)\|^2 .
+\]
+Here $\sum z_i\le1$ and $\sin(\pi u)\ge2u$ on $[0,1/2]$. Take upward bounds $b_j^*$ on $\sqrt{40/(8n_0z_0z_j)}$. Call $m$ exceptional if every distance is less than its $b_j^*$. Otherwise $|\Phi_m|^n\le e^{-40}$ by $1-u\le e^{-u}$.
+
+\sub{A finite covering test}
+Check that for each integer $d\in[K,L)$ at least one distance $\|d(\theta_j-\theta_0)\|$ is at least $2b_j^*$. In the code, enclose the absolute phase difference by $[\ell,h]$ with $\ell>0$. Start at $d=K$. Let $r=\lfloor d\ell\rfloor$. If $d\ell\ge r+2b_j^*$, every integer from $d$ through $\lfloor(r+1-2b_j^*)/h\rfloor$ stays in the safe part of that unit interval. Take the longest certified range over $j$ and resume at its successor. Fail if no range includes $d$. The portable calculation covers the interval in 23 ranges.
+
+This proves that no $m$ in $[K,L)$ is exceptional. Also two exceptional indices cannot differ by a number in this interval, by the triangle inequality on the circle. Each block $[aL,(a+1)L)$ for integer $a\ge1$ contains at most $K$ exceptions since their span is less than $K$. With $c_m\le T/(36m^2)$, $|\Phi_m|\le1$ and $\sum_{a\ge1}a^{-2}\le2$, the absolute tail of \pr{eq:series} is bounded by
+\[
+                \frac{T}{36}\left(2(3/8)^{40}+\frac{2K}{L^2}\right).
+\]
+Use $e>8/3$ here and in \pr{eq:alias}. Widen both ends for the tail and lower only the lower endpoint for the periodization excess.
+
+\sub{Arithmetic that encloses the exact value}
+The checker uses integer endpoints in units $2^{-168}$, rounding each operation outwards. Integer square roots enclose $z_i$. For $|u|\le1/8$ the first 64 terms of $\log(1+u)$ have error at most $|u|^{65}/[65(1-|u|)]$. Enclose $\pi=6\arcsin(1/2)$ by 96 terms, bounding the remaining positive series by $4/3$ times the first omitted term. For each rotation the argument has magnitude at most $1/100$. The degree-23 Taylor errors are at most $1/(100^{24}24!)$ per component. Multiply rectangles to advance the phases and use repeated squaring for the powers. The code checks the ranges, the crossing and both endpoint decisions.
+
+\partpage{dependence}{When the reversal errors are dependent}{12 \quad Sensitivity \quad / \quad Written proof}
+Change only the joint distribution of the two reversal signs. Their pair is still independent of the remaining primitives. Write $\kappa$ for the product mean after orienting the signs as before, $\lambda=\kappa/(q_2q_3)$, and $s,t\in\{-1,1\}$. Feasibility is exactly
+\begin{equation}\label{eq:noise}
+       \Pp(\text{oriented reversal signs}=s,t)
+        =\tfrac14(1+s q_2+t q_3+st\lambda q_2q_3)\ \ge 0.
+\end{equation}
+Independence corresponds to $\lambda=1$. A moment containing both readings is multiplied by $\lambda$ relative to the independent law with those marginals. All other moments stay fixed. The local tests on \pg{groups} therefore still identify membership and the channel summaries.
+
+\statement{Proposition 6.}{The full law identifies $\lambda$. For two outsiders the grouping is determined exactly when $\lambda\ne0$. A shared source then still identifies all the physical rates.}
+Write $D_*=(D_0,D_2,D_3,D_{23})$. With a member present, at least one of the two sites is an ordinary member or a single outsider. In the independent calculation, averaging that site's $F_iY_i$ conditionally gives the constant $A_i$. Hence $D_{23}=\lambda A_2A_3$.
+
+For two outsiders use $D_*=\lambda(U+MV)$ from \pr{eq:uv}, with $M$ now defined by the \emph{right} side of \pr{eq:m}. The last component of $U+MV$ is positive. If $D_{23}=0$ then $\lambda=0$, and either outsider grouping gives exactly the same full law at fixed parameters. Otherwise set $\eta=\sgn(D_{23})$ and
+\[
+ H_\pm(w)=w_{23}-w_0\pm(w_2-w_3),\qquad p_i^*=c_i/A_i<1.
+\]
+Here $H_\pm(U)=A_2A_3\,\E[(1\mp p_2^*RF_2)(1\pm p_3^* RF_3)]>0$.
+Since $Q=1-|J_2-J_3|$, both $H_\pm(V)$ are nonpositive and at least one vanishes. Thus
+\[
+             \lambda=\eta \max_{\pm}\frac{H_\pm(\eta D_*)}{H_\pm(U)} .
+\]
+The first entry of $D_*/\lambda-U$ is $M$. If positive, the next two recover $J_2,J_3$ and hence all rates. This works for negative $\lambda$ too. \hfill$\square$
+
+\sub{How far is erasure from independence?}
+The total variation distance from the product of the same marginals is $|\kappa-q_2q_3|/2$. A table with $\kappa=0$ is feasible exactly when $q_2+q_3\le1$. If both gains are at least $\gamma>0$, erasure costs at least $\gamma^2/2$. This bound is attained by equal gains $\gamma\le1/2$. For $\gamma>1/2$ erasure is impossible. This guarantee concerns the full law.
+
+\partpage{coupled}{What changes at the channel boundary?}{13 \quad Sensitivity \quad / \quad Written proof}
+Once $\lambda$ is recovered, divide the two-reading moments by it when possible. At zero all those moments vanish. Thus, except for shared outsiders with nonzero $\lambda$ already resolved, the rate conditions reduce to \pr{eq:scale}, the single-site summaries and feasibility of \pr{eq:noise}. This reduction is sufficient because the unscaled law outside sharing follows from pairs, and sharing at $\lambda=0$ is invisible.
+
+\sub{Rate criteria under the changed experiment}
+For two members the gains are fixed and the condition is still zero copying. In the mixed row replace the outsider's bound $q_o\le1$ by the largest feasible $q_o$ at fixed member gain and $\lambda$. The four inequalities are affine in $q_o$ and hold at zero, so the feasible positive range ends at this cap. The proof on \pg{cases} applies with the cap replacing one. The rates are unique exactly when the member copies positively, its reading is always early and the outsider reaches that cap.
+
+For remaining two-outsider cases with $\lambda=1$, Theorem 3 applies. If $\lambda\ne1$, neither $q_i$ equals one, since a constant reversal would imply independence. On the open interval where $\ell_i>0$ and $w_i=1/q_i=\ell_i/(c_i\ell_i+a_i)>1$, define
+\[
+ G(z)=
+ \begin{cases}
+ (w_2-1)(w_3-1)-(1-\lambda), &\lambda<1,\\
+ \min\{(w_2-1)(w_3+1),(w_2+1)(w_3-1)\}-(\lambda-1),&\lambda>1.
+ \end{cases}
+\]
+Multiplying \pr{eq:noise} by $4/(q_2q_3)$ shows that feasibility is exactly $G\ge0$. The $w_i$ are concave by increasing concave composition and strictly monotone in opposite directions. Each product above is strictly concave. Indeed multiplying the two linear interpolants exceeds the interpolant of the products by the product of both absolute changes and the two interpolation weights. Both factors are positive. Taking the minimum preserves strict concavity. The unique-rate test at the true $z$ is therefore
+\[
+                        G(z)=0,\qquad G'_-(z)\ge0\ge G'_+(z).
+\]
+A zero maximum has a unique maximizer. Otherwise continuity or interpolation gives an interval of solutions. The test includes ties and the corner at zero.
+
+\sub{Two explicit failures}
+Take $r_1=r_2=r_3=u_2=u_3=1/2$ with two outsiders. Give the raw reversal weights in order $00,01,10,11$, normalized by their sum. With zero copying and weights $(5,3,3,1)$, $\lambda=0$. Either grouping works. Even assuming sharing, the same law results from $r=(1/3,1/3,3/4)$, $t=(5/32,0)$, $u=(8/17,2/3)$ and weights $(49,22,32,5)$.
+
+Instead take $t=(1/2,0)$ with the original $r,u$. Separate outsiders with weights $(9,3,3,1)$ and shared outsiders with $(17,7,7,1)$ agree on all pairs. Both product means are positive. Their $D_2$ values are $5/256$ and $1/64$. Thus pairs can fail even when the full law succeeds.
+
+\partpage{copies}{When both sites can copy}{14 \quad Sensitivity \quad / \quad Written proof}
+Restore independent reversal errors and change only the copy restriction. Both sites now independently copy the same realized $R$ with $0\le t_i<1$. All equations on \pg{groups} still hold, including $C=(1-x^2)s_2s_3$. The simultaneous copy contributes $t_2t_3$ to
+\[
+                   k=t_2t_3+x(t_2s_3+t_3s_2)+s_2s_3.
+\]
+First determine membership. Only among two outsiders should the sharing residual be used. For example the alternative determinant $k\E[Y_2Y_3]-O_2O_3$ is $3/64$ for two members with all switches and copy probabilities $1/2$ and perfect early readings.
+
+\statement{Proposition 7.}{Grouping remains identifiable from pairs. With shared outsiders the full law still identifies all rates. With one member and one outsider no point has unique rates. Separate outsiders require both unit gains and at least one zero copy probability. Two members require zero copying.}
+For shared outsiders, \pr{eq:uv} still holds with the amended fourth term
+\[
+ Q=(1-t_2)(1-t_3)+t_2t_3+x[t_2(1-t_3)+t_3(1-t_2)].
+\]
+The product of the two active sites’ finals equals one if both keep or both copy, and averages to $x$ given a single copy. The old minimum rule fails if both $t_i$ are positive.
+
+\sub{A direct inverse}
+Interpret $J_2,J_3,Q$ as the final-pair means given both outsider switches are active. Only when $D\ne R$, with probability $\pi=(1-x)/2$, can a final differ from $R$. Conditional on that event, disagreements are independent with probabilities $1-t_i$. The two marginal probabilities of disagreement and their overlap are
+\[
+ m_i^*=\frac{1-J_i}{2}=\pi(1-t_i),\qquad
+ m_{23}^*=\frac{1-J_2-J_3+Q}{4}=\pi(1-t_2)(1-t_3).
+\]
+Thus $\pi=m_2^*m_3^*/m_{23}^*$, $x=1-2\pi$, $t_i=1-m_i^*/\pi$ and $r_i=(B_i-t_i)/[(1-t_i)x]$. The ratio is the familiar zero-inflated binary inversion \cite{masuhara}. The reading model provides its inputs.
+
+\sub{Even without the amended fourth term}
+The pairs with $D_2,D_3$ determine $J_i$. Set $v_i=J_i-B_i=x\ell_i>0$. Since $1-J_i=(1-x)(1-t_i)$, substitution yields
+\[
+                d_i r_i=\frac{a_i[(1-B_i)x-v_i]}{v_i(1-J_i)}.
+\]
+Both factors increase strictly in $x$ and are positive at any feasible solution. Their product equals the observed $M$. There can be only one feasible $x$, proving the shared case.
+
+\partpage{twoother}{How an extra recipient removes uniqueness}{15 \quad Sensitivity \quad / \quad Written proof}
+Outside sharing, the conditional product argument on \pg{groups} determines the law even with two positive copy rates. To keep the pair summaries fixed put $z=(1+x)/(1-x)>1$, $w_i=(1-x)s_i>0$. Here $z,w_i$ are new coordinates, separate from those in the dependent-error argument. We have
+\begin{equation}\label{eq:copy}
+             C=z w_2w_3,\qquad t_i=B_i-(z-1)w_i/2,\qquad
+             \ell_i=1-B_i-w_i.
+\end{equation}
+Conversely take $x=(z-1)/(z+1)$ and $r_i=w_i/[(1-x)(1-t_i)]$. The remaining physical conditions are $t_i\ge0$ and $\ell_i>0$. Keep ordinary members at $t_i=0$ and respect \pr{eq:member} for copied members. For an outsider \pr{eq:outsider} requires $w_i\le U_i^*=1-B_i-a_i/(1-c_i)$, with equality precisely at $q_i=1$.
+
+\sub{The unique points}
+Two ordinary members force $x^2=B_2B_3/k$ as before. For separate outsiders in either order $i,j$, consider the observable quantity
+\[
+ (U_i^*+2B_i)U_j^*-C
+ =(U_i^*U_j^*-w_iw_j)+2B_i(U_j^*-w_j)+2t_iw_j .
+\]
+The terms on the right are nonnegative. Equality therefore forces $w_i=U_i^*$, $w_j=U_j^*$ and $t_i=0$ in every rival. The first equation of \pr{eq:copy} then fixes $z$. This proves sufficiency in the separate case.
+
+\sub{Intervals in the remaining cases}
+Decrease $z$ slightly to $z'$, keeping one $t_i$ fixed. Solving \pr{eq:copy} gives
+\[
+                 w_i'=\frac{2(B_i-t_i)}{z'-1},\qquad
+                 w_j'=\frac{C(1-1/z')}{2(B_i-t_i)} .
+\]
+Then $w_i$ increases, $w_j$ decreases and $t_j$ increases. For two members with a positive copy, let $j$ be a copied member. For a mixed pair let $i$ be the member. For separated outsiders with slack at one site, choose it as $i$. Each move preserves the required bounds for small changes. For two unit-gain separate outsiders with both copy rates positive, increase $z$ slightly keeping $w_i$ fixed and reducing $w_j$ to $C/(z'w_i)$. Both copy rates remain positive. All strict switch constraints persist by continuity. This exhausts Proposition 7. \hfill$\square$
+
+\statement{An exact mixed example.}{Let 2 be a member and 3 an outsider. Start at $r=(1/2,1/2,1/2)$, $t=(1/4,0)$ with perfect early readings. Use instead $r=(1/3,3/4,1/3)$, $t=(1/4,5/32)$, both readings always early, $e_2=0$ and $e_3=1/18$. Both give $(B_2,B_3,k)=(7/16,1/4,1/4)$, $(q_2,K_2)=(1,1/3)$, $(c_3,a_3)=(0,1/2)$ and thus the same 32 cells.}
+
+\partpage{credit}{Where earlier results enter}{16 \quad Attribution and limits}
+\sub{Symmetry, dependence and higher moments}
+The disappearance of odd moments and failure of triples to determine an arbitrary fourth interaction are established facts \cite{mw,mutti}. Even identification of a mechanistic parameter at higher order has precedents, including a distinct problem about cumulants in a linear model \cite{tramontano}.
+
+A short comparison illustrates the point. Use the random Bernoulli probability construction of Blier-Wong, Cossette and Marceau \cite{fgm}. In sign coordinates, choose a common conditional mean that is zero with probability $1-p$ and $\pm a$ with probability $p/2$ each, where $0<p,a<1$. Take conditionally independent signs. Then pair and fourth moments are $pa^2$ and $pa^4$. Holding the first fixed preserves every triple. Both parameters can be recovered from the two moments. This is our substitution into their framework. The broad order phenomenon alone cannot motivate a priority claim.
+
+\sub{Copying, measurement and the inverse}
+Conditional on $D$, code a positive sign as one. Pre-copy outcomes are independent Bernoulli variables with probabilities $(1+r_iD)/2$. In the triple-record model of Chatterjee and Bhuyan \cite{triple}, take
+\[
+       (\alpha_1,\alpha_2,\alpha_3,\alpha_4)
+       =(t_2(1-t_3),0,(1-t_2)t_3,t_2t_3).
+\]
+After mixing over $D$, the independent branch and the three specified copy branches give exactly the law of our three finals. This comparison concerns the finals alone. A local reading table $\Pp(Y_i=y\mid X_i,F_i)=[1+y(c_iF_i+d_iX_i)]/2$ also fits the report-dependence mechanism of Bassi et al. \cite{bassi00}.
+
+The determinant $L_i k-B_i O_i$ is exactly the covariance minor in \cite[Eq.~(12)]{jaffe}, with rows $(Y_i,F_i)$ and columns $(R,F_j)$. The pattern of signs in the table on \pg{groups} follows from our switch and reading restrictions. Signed weighting \cite{weights} and the zero-inflated ratio on \pg{copies} are established methods.
+
+In the original model with independent errors and no shared outsider source, fix $p$ so $t_o=0$ at the other site. The views $(R,F_p,Y_p)$ and $(F_o,Y_o)$ are independent given $D$. Reciprocal scaling \cite{hall} can fail under support restrictions \cite{matchev}. For separate outsiders with $q_i=1$, the event $F_o\ne Y_o$ forces $D=F_o$. Likewise $R\ne F_p$ and $F_p\ne Y_p$ force $D=F_p$. Both events have positive probability for each sign of $D$. Each view thus has outcomes exclusive to each latent sign. Our proof also allows the recipient label to change.
+
+\sub{What this paper offers}
+The contribution offered for scrutiny is the combination of a fully specified experiment, a pointwise classification including its failures, a contrast sufficient for the full law, and checkable examples showing what it can cost to distinguish two such laws. The two sensitivity arguments locate the dependence on specific assumptions. They change one mechanism at a time. Neither argument classifies their joint relaxation. We have no proof of priority. In particular, only the summary and metadata were available to us for Bassi's 1997 article \cite{bassi97}. No result is attributed to its unseen text.
+
+\partpage{replay}{What can be independently checked?}{17 \quad Evidence and reproducibility}
+\sub{Complete table for A and B}
+Use the bit convention on \pg{risk}. Divide each entry by 180224. Cell $31-i$ has exactly the same mass as cell $i$. This table therefore specifies both probability vectors without outside data.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Cell &0&1&2&3&4&5&6&7\\
+\midrule
+A &17884&5855&5073&2244&2244&7569&927&3804\\
+B &17896&5852&5064&2244&2244&7560&924&3816\\
+\midrule
+Cell &8&9&10&11&12&13&14&15\\
+\midrule
+A &6948&2145&14447&5948&828&2607&2337&9252\\
+B &6936&2148&14456&5948&828&2616&2340&9240\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{What Lean checks}
+The proof starts with the probability of each sign vector, including the repeated baseline and switch, the realized copied value and the timing of the reading. A change of variables relates physical channel probabilities and oriented weights. In namespace \ns{Three}, the following are entry points into the proof.
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}lL@{}}
+\toprule
+Draw.experiment\_eq, probability & Primitive choices, moment expansion and normalization.\\
+groups, identification, alternatives & Partition, pointwise equivalence and intervals.\\
+contrast\_suffices, Coordinate.fixed & Difference of fourth moments and five fixed choices.\\
+fourth\_needed, Example.cell\_counts & Matched triples, separation and all 64 masses.\\
+Testing.optimal, Testing.sandwich & Randomized tests and product affinity bounds.\\
+Weak.resources, Weak.no\_uniform\_budget & Finite implications and the lack of a uniform budget.\\
+\bottomrule
+\end{tabularx}\par\medskip
+The proof allows only the standard Lean principles of propositional extensionality, classical choice and quotient soundness. It verifies this finite model. No equivalence to another implementation or historical model is assumed. The sample-size ceilings follow by algebra. The strict improvement on repetition and both sensitivity extensions are written proofs. The numerical endpoints require a separate program.
+
+\sub{Replaying the companion}
+Run \ns{python3 -IB check.py} with Python 3.11 or newer. It uses \ns{examples.py} and \ns{endpoints.py} to check the tables, eight threshold decisions and conditional error using the standard library. A and B are \ns{Three.Example.Left} and \ns{.Right}. C, D and S map to \ns{Three.Coordinate.A}, \ns{.B} and \ns{.S}. For the proof, provide Lean 4.28.0 and built checkouts matching \ns{lake-manifest.json}. Run \ns{python3 -IB build.py -{}-packages PATH} with the directory of dependency checkouts. This rebuilds the project's own Lean files in an empty directory and reruns the kernel checker. The cached dependencies and compiler remain trusted.
+\bottom{The mathematical examples were deliberately chosen. No human responses, linguistic observations or simulation runs were used. The random signs and error mechanisms in the model are idealizations.}
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Sources and comparison points}{refs}
+\band{18 \quad Sources}
+{\sffamily\bfseries\fontsize{18}{21}\selectfont Models and identification\par}
+\begingroup
+\renewcommand{\section}[2]{}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{12pt}
+\setlength{\parskip}{0pt}
+\bibitem{mw} G.~M. Marchetti and N. Wermuth (2016).
+\doi{10.1214/16-EJS1175}{Palindromic Bernoulli distributions}.
+\emph{Electronic Journal of Statistics} 10, 2435--2460.
+See Proposition 2.2 and \href{https://arxiv.org/pdf/1510.09072v2\#page=12}{Example 3.5 in the authors' version} on symmetry and fourth-order dependence.
+
+\bibitem{mutti} A. Mutti and P. Semeraro.
+\doi{10.1016/j.spl.2026.111053}{Almost-palindromic Bernoulli distributions}.
+\emph{Statistics \& Probability Letters} 243, 111053. Publisher text available in December 2026, assigned to the April 2027 issue. See \S2.2, in particular (2.6)--(2.7) and Propositions 2.3--2.4. The finite sign argument here also allows real probabilities.
+
+\bibitem{tramontano} D. Tramontano, Y. Kivva, S. Salehkaleybar, N. Kiyavash and M. Drton (2025).
+\href{https://proceedings.mlr.press/v267/tramontano25a.html}{Causal Effect Identification in lvLiNGAM from Higher-Order Cumulants}.
+ICML, \emph{Proceedings of Machine Learning Research} 267, 59924--59944.
+See \href{https://arxiv.org/pdf/2506.05202v2\#page=5}{Theorems 3.5--3.6 of the manuscript}. Their linear model and target differ from ours.
+
+\bibitem{fgm} C. Blier-Wong, H. Cossette and E. Marceau (2024).
+\doi{10.1017/apr.2023.19}{Exchangeable FGM copulas}.
+\emph{Advances in Applied Probability} 56, 205--234.
+See \S3.3, equations (11)--(13) for the conditional Bernoulli representation.
+
+\bibitem{triple} K. Chatterjee and P. Bhuyan (2019).
+\doi{10.1111/rssa.12472}{On the estimation of population size from a dependent triple-record system}.
+\emph{Journal of the Royal Statistical Society, Series A} 182, 1487--1501.
+For the mixture branches we use \href{https://arxiv.org/pdf/1901.05194v2\#page=8}{\S4.1, equation (3) of preprint v2}.
+
+\bibitem{bassi00} F. Bassi, J.~A. Hagenaars, M.~A. Croon and J.~K. Vermunt (2000).
+\doi{10.1177/0049124100029002003}{Estimating True Changes When Categorical Panel Data Are Affected by Uncorrelated and Correlated Classification Errors: An Application to Unemployment Data}.
+\emph{Sociological Methods \& Research} 29, 230--268.
+See \href{https://jeroenvermunt.nl/smr2000.pdf\#page=19}{Figure 3(c) and equation (9)} for the dependence of a later answer on a previous report.
+
+\bibitem{jaffe} A. Jaffe, E. Fetaya, B. Nadler, T. Jiang and Y. Kluger (2016).
+\href{https://proceedings.mlr.press/v51/jaffe16.html}{Unsupervised Ensemble Learning with Dependent Classifiers}.
+AISTATS, \emph{Proceedings of Machine Learning Research} 51, 351--360.
+Compare the determinant in \href{https://proceedings.mlr.press/v51/jaffe16.pdf\#page=4}{equation (12)}.
+
+\bibitem{hall} P. Hall and X.-H. Zhou (2003).
+\doi{10.1214/aos/1046294462}{Nonparametric estimation of component distributions in a multivariate mixture}.
+\emph{Annals of Statistics} 31, 201--224.
+See \S4.1, Theorem 4.1 and equation (4.4) on the two-coordinate ambiguity.
+
+\clearpage
+\phantomsection\pdfbookmark[1]{Additional sources and checks}{refs2}
+\par\noindent\hspace*{-\leftmargin}{\sffamily\bfseries\footnotesize\color{teal}19 \quad SOURCES}\par
+\smallskip\noindent\hspace*{-\leftmargin}{\sffamily\bfseries\fontsize{18}{21}\selectfont Inversion, testing and computation\par}
+\medskip
+
+\bibitem{matchev} K.~T. Matchev and P. Shyamsundar (2022).
+\doi{10.1088/2632-2153/ac6483}{InClass nets: independent classifier networks for nonparametric estimation of conditional independence mixture models and unsupervised classification}.
+\emph{Machine Learning: Science and Technology} 3, 025008.
+See Theorems 1--2 on two views and \href{https://arxiv.org/pdf/2009.00131\#page=25}{the sufficient condition in the authors' manuscript}.
+
+\bibitem{weights} H. Dembinski, M. Kenzie, C. Langenbruch and M. Schmelling (2022).
+\doi{10.1016/j.nima.2022.167270}{Custom Orthogonal Weight functions (COWs) for event classification}.
+\emph{Nuclear Instruments and Methods in Physics Research A} 1040, 167270.
+Compare \href{https://publications.rwth-aachen.de/record/854613/files/854613.pdf\#page=2}{equations (1)--(3)} for weighted extraction.
+
+\bibitem{masuhara} H. Masuhara (2019).
+\href{https://www.accessecon.com/Pubs/EB/2019/Volume39/EB-19-V39-I2-P144.pdf\#page=6}{Identifying finite mixture models in the presence of moment-generating function: application in medical care using a zero-inflated binomial model}.
+\emph{Economics Bulletin} 39, 1529--1537.
+See Proposition 2, equation (11) and the following moments. The direct division on \pg{copies} also checks the allowable endpoints.
+
+\bibitem{bassi97} F. Bassi (1997).
+\doi{10.1007/BF03178912}{Identification of latent class Markov models with multiple indicators and correlated measurement errors}.
+\emph{Journal of the Italian Statistical Society} 6, 201--211.
+\textbf{Access limitation.} Only the summary and bibliographic record were reviewed.
+
+\bibitem{medlock} C.~A. Medlock and A.~V. Oppenheim (2021).
+\doi{10.1561/2000000106}{Operating Characteristics for Classical and Quantum Binary Hypothesis Testing}.
+\emph{Foundations and Trends in Signal Processing} 15, 1--120.
+See \href{https://dsp-group.mit.edu/wp-content/uploads/2022/06/FnT_op_characteristics.pdf\#page=20}{\S2.2, equations (2.5)--(2.8)}.
+
+\bibitem{mao} C. Mao (2022).
+\href{https://cmao35.math.gatech.edu/pdf/testing.pdf\#page=52}{Hypothesis Testing}.
+Georgia Tech, MATH 6263, lecture notes, Propositions 4.1 and 4.4. We use the total variation and affinity inequalities with the average-error convention in \pr{eq:risk}.
+
+\bibitem{feng} W. Feng, L. Liu and T. Liu (2024).
+\doi{10.1137/1.9781611977912.70}{On Deterministically Approximating Total Variation Distance}.
+ACM--SIAM Symposium on Discrete Algorithms, 1766--1791. See also the \href{https://arxiv.org/abs/2309.14696}{authors' preprint}. The calculation here uses its own truncation bounds.
+
+\bibitem{stroock} D.~W. Stroock (2024).
+\href{https://ocw.mit.edu/courses/res-18-015-topics-in-fourier-analysis-spring-2024/mitres_18_015_s24_full_lec.pdf\#page=13}{Topics in Fourier Analysis}.
+MIT OpenCourseWare RES.18-015, notes, printed p.~12. See equation (5.1) and the convergence discussion following it.
+
+\bibitem{schmelzle} M. Schmelzle (April 2010).
+\emph{Option Pricing Formulae using Fourier Transform: Theory and Application}.
+Working paper, equation (4.57), PDF p.~30. The second representation is credited there to Lewis.
+
+\bibitem{lewis} A.~L. Lewis (2001).
+\doi{10.2139/ssrn.282110}{A Simple Option Formula for General Jump-Diffusion and Other Exponential Levy Processes}.
+SSRN working paper 282110. Metadata only. We use the formula printed in \cite{schmelzle}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,4 +1,26 @@
-# DeepRoots · Three histories, one distribution
+# DeepRoots
+
+What can observations tell us about the history that produced them? These two mathematical studies use small probability models to examine how much we can learn, even with an ideal decision rule. Neither study tests a language family.
+
+## When Pairs Reveal Groups but Hide Rates
+
+**Working paper · 21 December 2026 · v0.6**
+
+[Read the paper](pairs-rates/paper.pdf) · [Proof and reproducibility guide](pairs-rates/README.md) · [Download the companion ZIP](https://raw.githubusercontent.com/Shagai/DeepRoots/main/downloads/pairs-rates-v0.6.zip)
+
+In a three-site experiment, knowing the ten pair distributions tells us which sites share a source. One more measurement, a difference of two fourth moments, recovers the full distribution. Even then, an interval of transmission rates can fit it exactly.
+
+How many observations does it take when the rates *are* identifiable? For two specified laws with equal prior probabilities, the best possible decision reaches 5% average error after **5,918,376 independent observations** of all five signs. Observing a single prescribed subset of at most three signs on each draw leaves the error at 50%, no matter how many draws we collect.
+
+Lean checks the [classification](pairs-rates/Three/Identification.lean) and the [absence of a uniform finite sample bound](pairs-rates/Three/Detectability.lean). The [numerical thresholds](pairs-rates/endpoints.py) use separate interval calculations. To check them with Python 3.11 or later, run `python3 -IB pairs-rates/check.py` from the repository root.
+
+This AI-assisted working paper has had internal checks only. It makes no priority claim. Pages 17–20 discuss earlier work, the scope of verification and the references.
+
+**Companion ZIP SHA-256**
+
+`5bc481dbb1554fd95874cdddee4381376267b726fa3f1fc582a15796738944f3`
+
+## Three histories, one distribution
 
 **How much can final observations tell us about the history that produced them?** This repository contains a Lean 4 proof and a nine-page mathematical note on inheritance, contact and identifiability.
 
