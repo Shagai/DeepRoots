@@ -1,0 +1,16 @@
+name = "near_independence"
+version = "0.7.0"
+defaultTargets = ["Near"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Near"

@@ -1,6 +1,22 @@
 # DeepRoots
 
-What can observations tell us about the history that produced them? These two mathematical studies use small probability models to examine how much we can learn, even with an ideal decision rule. Neither study tests a language family.
+What can observations tell us about the history that produced them? These three mathematical studies use small probability models to examine how much we can learn, even with an ideal decision rule. None of these studies tests a language family.
+
+## Nearly Independent Errors, Exactly Equal Laws
+
+**Working paper · December 2026 · v0.7**
+
+[Read the paper](near-independence/paper.pdf) · [Proof and reproducibility guide](near-independence/README.md) · [Download the companion ZIP](https://raw.githubusercontent.com/Shagai/DeepRoots/main/downloads/near-independence-v0.7.zip)
+
+Two sites share a possible early source and can copy the same reference. Each reports a noisy reading taken early or late. If the reading errors are independent, the full distribution identifies the reference switching probability in this model. Allow even a little dependence and **1/7 and 1/3 can give exactly the same 32 probabilities**.
+
+The [Lean proof](near-independence/proof/Near/Theorem.lean) constructs matching explanations at every prescribed departure from independence in a small interval, on either side. One early reading becomes rare. The common distribution may change with the departure. The paper also shows what information can recover the parameters. For a first check run `python3 -IB near-independence/check.py --cells` with Python 3.11 or later.
+
+This AI-assisted study has had internal checks only. Priority remains open. Pages 13–14 and 19 explain the relation to earlier work, the limits of verification and the sources.
+
+**Companion ZIP SHA-256**
+
+`d67dd43d973dc6ea97e4980a6243b0a744075867408107ed9f14c830a258dc25`
 
 ## When Pairs Reveal Groups but Hide Rates
 

@@ -1,0 +1,498 @@
+% DeepRoots mathematical working paper. Rebuild with render.py.
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=22pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[scaled=0.97]{sourcesanspro}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,graphicx,array,tabularx,enumitem,xcolor,fancyhdr}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{142F40}
+\definecolor{teal}{HTML}{006961}
+\definecolor{rust}{HTML}{A13E24}
+\definecolor{subtle}{HTML}{435B6C}
+\definecolor{edge}{HTML}{B4C8CD}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{pdftitle={Nearly Independent Errors, Exactly Equal Laws},
+ pdfauthor={DeepRoots research project},pdfsubject={Population identification in a three-site copying experiment},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.075}
+\setlength{\emergencystretch}{1em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sm}[1]{{\sffamily\small\color{subtle}#1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\statement}[2]{\par\addvspace{3pt}\begingroup\setlength{\fboxsep}{9pt}%
+ \noindent\colorbox{wash}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\key{#1}\enspace #2}}%
+ \par\endgroup\addvspace{4pt}}
+\newcommand{\band}[1]{\par{\sffamily\bfseries\footnotesize\color{teal}\MakeUppercase{#1}}\par}
+\newcommand{\partpage}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}\label{#1}%
+ \band{#3}\vspace{1pt}{\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\bottom}[1]{\vfill\hrule height 0.35pt\relax\smallskip{\sffamily\small\color{subtle}#1\par}}
+\newcommand{\ns}[1]{\texttt{#1}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\pr}[1]{\textup{(\ref{#1})}}
+\renewcommand{\arraystretch}{1.2}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=17pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}DeepRoots\enspace\textcolor{teal}{/}\enspace Mathematical studies}
+\fancyhead[R]{\sffamily\small\color{rust}Working paper\quad December 2026}
+\fancyfoot[L]{\sffamily\small\color{subtle}Nearly Independent Errors, Exactly Equal Laws}
+\fancyfoot[R]{\sffamily\small\color{subtle}v0.7 \quad\textcolor{teal}{/}\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+
+\newcommand{\papertitle}{Nearly Independent Errors, Exactly Equal Laws}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Nearly Independent Errors, Exactly Equal Laws}{start}
+\band{Probability \quad / \quad Measurement error \quad / \quad Identification}
+\vspace{13pt}
+{\sffamily\bfseries\fontsize{33}{35}\selectfont Nearly Independent Errors,\\[2pt] Exactly Equal Laws\par}
+\vspace{6pt}
+{\sffamily\fontsize{16}{18}\selectfont\color{subtle}Identification in a three-site copying experiment\par}
+\vspace{12pt}
+\strong{DeepRoots research project}\hfill\sm{Mathematical working paper}
+\par\smallskip\hrule height .6pt\medskip
+
+\sub{Abstract}
+How much does an independence assumption buy when we know the entire distribution of the observations? A reference site and two other sites produce three final signs. The two other sites share a possible early source. Each can copy the realized reference. Each also reports a noisy reading of either its early or its final sign. The timing is hidden. The two reading errors can be dependent but are jointly independent of the rest of the experiment.
+
+When the normalized product moment of the errors is known and nonzero, the law determines all parameters in our shared-source model. We construct exact rivals when this moment is uncertain. For \emph{every} $0<\eta\le4753/295570$, one explanation has independent errors and the other has a normalized product moment of exactly $1-\eta$ or $1+\eta$. All 32 labelled probabilities agree. The reference switch probabilities are $1/7$ and $1/3$ throughout.
+
+Only one early reading becomes rare. The other timing, both gains, all switch and copy probabilities, and all observed cell masses have uniform margins. We give a quantitative bound when both early probabilities have lower limits. The inverse is generically unique, with at most three solutions when the expected product of the errors is nonzero. Lean verifies the construction over the reals and the calibrated inverse on a specified subfamily.
+
+\statement{Interpretation.}{An unlimited sample cannot distinguish either member of a matched pair from the other. Every estimator of the reference probability has expected absolute error at least $2/21$ for one member. The midpoint attains this bound for both. The pair and its common law can change with the requested departure. The model is a measurement experiment. It gives no empirical verdict about a language family.}
+
+\sub{Guide to the paper}
+{\sffamily\small\color{subtle}
+\hyperref[model]{Experiment}\enspace\pg{model}\quad
+\hyperref[theorem]{Theorem}\enspace\pg{theorem}\quad
+\hyperref[construction]{Proof}\enspace\pg{construction}\quad
+\hyperref[example]{Example}\enspace\pg{example}\quad
+\hyperref[stability]{Timing}\enspace\pg{stability}\par
+\hyperref[prior]{Earlier work}\enspace\pg{prior}\quad
+\hyperref[checks]{Verification}\enspace\pg{checks}\quad
+\hyperref[app-inverse]{Inverse}\enspace\pg{app-inverse}\quad
+\hyperref[refs]{References}\enspace\pg{refs}}
+\bottom{AI-assisted research and writing. Internal mathematical and computational checks. No external peer review.}
+
+\partpage{model}{Which sign did the reading capture?}{1 \quad / \quad The experiment}
+A final state can be copied. An earlier reading could reveal what preceded the copy, but the record may refer to the final state instead. Here both sites can copy, and their reading errors can be correlated.
+
+\sub{One draw}
+Let $D_*$ and $H$ be independent fair signs, each taking values $-1,+1$. Call $D_*$ the reference source and $H$ the early source shared by the two \emph{outsiders}, sites 2 and 3. Each site also has a private fair sign $L_i$. The reference switch comes on with probability $x$. When on, the observed reference is $R=D_*$. Otherwise $R=L_1$.
+
+At outsider $i$, a switch with probability $r_i$ selects the pair of signs
+\[
+ (X_i,P_i)=
+ \begin{cases}
+   (H,D_*) & \text{switch on},\\
+   (L_i,L_i)& \text{switch off}.
+ \end{cases}
+\]
+A copy with probability $t_i$ sets $F_i=R$. Otherwise $F_i=P_i$. Both sites can copy the very same $R$, including when it came from $L_1$. Select $X_i$ with probability $u_i$ and $F_i$ otherwise. Multiply the selected sign by $E_i$ to give $Y_i$. Observe only $(R,F_2,F_3,Y_2,Y_3)$, jointly and with labels.
+
+\smallskip
+\noindent\includegraphics[width=\linewidth]{mechanism.pdf}\par
+\sm{Figure 1.\enspace The switch selects a whole row. An inactive site reuses one baseline. A late reading uses the final sign after the copy decision. Both outsiders use this mechanism.}
+
+\sub{One joint error table}
+Except for dependence within $(E_2,E_3)$, all primitive draws are mutually independent. In particular the two timing flags are independent. The error pair is independent of all other draws. Put $q_i=\E E_i>0$ (the gain), $\kappa=\E[E_2 E_3]$ and $\lambda=\kappa/(q_2q_3)$. Then
+\begin{equation}\label{eq:channels}
+ \Pp(E_2=i,E_3=j)=\tfrac14(1+i q_2+j q_3+ij\kappa),\qquad i,j\in\{-1,1\}.
+\end{equation}
+The margins and product specify all four masses by expansion. We require positive masses and $x,r_i,t_i,u_i\in(0,1)$. Independence is equivalent to $\lambda=1$.
+\bottom{The gain is one minus twice the probability of reversing the reading. The multiplier can exceed one.}
+
+\partpage{theorem}{What a small allowance can conceal}{2 \quad / \quad Main result}
+The word \emph{law} means all 32 population probabilities of the labelled observation. We compare two complete sets of parameters, using primes for the second. They can differ in their physical rates, timing probabilities and error tables. Define the observed contrast
+\[
+ C=\E[F_2F_3]-\E[RF_2]\E[RF_3].
+\]
+
+\statement{Theorem 1.}{For every real $0<\eta\le 4753/295570$, there are two models as on \pg{model} with exactly the same law and
+\[
+ (x,r_2,r_3)=(1/7,6/7,7/10),\qquad
+ (x',r'_2,r'_3)=(1/3,20/21,1/2).
+\]
+Both copy probabilities change. We can prescribe either pair of multipliers
+\[
+ (\lambda,\lambda')=(1,1-\eta)\qquad\text{or}\qquad (1+\eta,1).
+\]
+The two choices may use different common laws.}
+
+The construction keeps both gains in $[1/6,1/3]$, all four error masses above $1/12$, and $C>1/20$. Every observed cell has mass above $1/50000$. Both $u_3,u'_3$ lie in $(0.30,0.97)$. Only the timing at site 2 approaches an endpoint, with $0<u_2<28\eta$ and $0<u'_2<68\eta$. The switch and copy probabilities stay away from zero and one.
+
+\sub{Which distance is small?}
+For the dependent table $P_E$ and the product $P_2\otimes P_3$ of \emph{its own} margins, each entry changes by $\pm(\lambda-1)q_2q_3/4$ when leaving independence. Here use the gains and multiplier of that table. Thus
+\[
+ \TV(P_E,P_2\otimes P_3)
+ =\tfrac12\sum_{i,j}\left|P_E(i,j)-P_2(i)P_3(j)\right|
+ =\tfrac12|\lambda-1|q_2q_3.
+\]
+Thus arbitrarily weak dependence suffices even in total variation. With the uniform margins the odds ratio also tends to one. The two explanations need not have nearly identical marginal error rates at \emph{both} sites.
+
+\sub{Why there is no contradiction at zero}
+If both explanations are interior and both have independent errors, the inverse on \pg{app-inverse} forces them to agree. Our pairs approach the excluded boundary $u_2=0$. At any fixed law with $\kappa\ne0$ at most three explanations exist. Our result concerns uniform recovery across laws. Given any tolerance $\delta>0$, choose $\eta$ smaller than $\delta$ and within the theorem's range. Even then the gap $x'-x=4/21$ remains.
+\bottom{The endpoint comes from an exact rational example. We make no claim of maximality.}
+
+\partpage{moments}{Eleven quantities determine all 32 cells}{3 \quad / \quad Observable coordinates}
+Use $g_i=1-t_i$ for the probability of retaining the pre-copy sign. Given $(R,D_*)$, the finals are independent with means $\mu_i=t_iR+g_ir_iD_*$. Since $\E[RD_*]=x$,
+\begin{equation}\label{eq:final}
+ \begin{aligned}
+ B_i&=\E[RF_i]=t_i+xg_i r_i,\qquad k=\E[F_2F_3],\\
+ C&=k-B_2B_3=(1-x^2)g_2g_3r_2r_3>0 .
+ \end{aligned}
+\end{equation}
+Define the late and early weights $c_i=q_i(1-u_i)$ and $d_i=q_i u_i$. Set $\ell_i=g_i(1-r_i)$ and $a_i=d_i\ell_i$. For $j\ne i$, the moments with one reading are
+\[
+\begin{aligned}
+ A_i&=\E[F_iY_i]=c_i+a_i, &\E[RY_i]&=c_i B_i,\\
+ \E[F_jY_i]&=c_i k, &\E[RF_iF_jY_i]&=A_i B_j.
+\end{aligned}
+\]
+Indeed, $X_i$ is centered against $R$ and $F_j$. Its product with $F_i$ contributes only on an inactive, uncopied draw, of probability $\ell_i$. On this event the site's reused baseline squares to one. The pairs therefore give $c_i=\E[RY_i]/B_i$ and $a_i=A_i-c_i$.
+
+\sub{Where the error dependence enters}
+The remaining four moments are $D=(D_0,D_2,D_3,D_{23})=\E[Y_2Y_3(1,RF_2,RF_3,F_2F_3)]$. Put
+\[
+\begin{aligned}
+ U&=(c_2c_3 k,\ A_2 c_3 B_3,\ A_3 c_2 B_2,\ A_2 A_3),& M&=d_2d_3r_2r_3,\\
+ V&=(1,J_2,J_3,Q),& J_i&=t_i+g_i x,\\
+ Q&=1-(1-x)(g_2+g_3-2g_2g_3).
+\end{aligned}
+\]
+Averaging over timing and errors replaces $Y_i$ in a single-reading moment by $Z_i=c_iF_i+d_iX_i$ and replaces $Y_2Y_3$ by $\lambda Z_2Z_3$. The result is
+\begin{equation}\label{eq:moments}
+ \boxed{\quad D=\lambda(U+MV).\quad}
+\end{equation}
+To verify it, condition on $(R,D_*,H)$. The means of $Z_i$ and $F_i Z_i$ are
+\[
+ c_i\mu_i+d_ir_i H,\qquad A_i+d_ir_i(t_iR+g_iD_*)H .
+\]
+Multiply across sites, inserting $R$ for the middle two entries. Terms linear in $H$ vanish. The constant terms give $U$. The $H^2$ terms give $MV$, where $V$ describes the finals conditional on both switches being on. In particular $Q$ includes the case where both sites copy.
+
+Negating every primitive fair sign negates all observations. Odd moments vanish. For the observed vector $S$, expanding $2^{-5}\E\prod_i(1+s_i S_i)$ gives $\Pp(S=s)$ using only ten pairs and five fourth moments. Thus $B_2,B_3,k,c_2,c_3,A_2,A_3$ and $D$ suffice.
+\bottom{This is the standard sign expansion. The model-specific step is the decomposition in \pr{eq:moments}.}
+
+\partpage{construction}{Keeping the switches fixed}{4 \quad / \quad Proof of Theorem 1}
+We build the case $(1,1-\eta)$ first. The aim is to keep $B_2,B_3,k$ and the one-reading moments fixed across the two explanations. We then adjust the timing and the dependence together so that the four entries of $D$ agree.
+
+\sub{Choose the physical rates}
+Fix the switch triples in Theorem~1. Write $(g,h)=(g_2,g_3)$ for the first model and use $(9g/7,27h/25)$ for the second. These factors are the ratios $(1-xr_i)/(1-x'r_i')$ required to preserve $B_i$. The triples also make the contrasts $C$ agree. With
+\[
+ G=\tfrac67,\qquad D_c=\tfrac{43}{49},\qquad A=\tfrac{144}{245},\qquad B=B_2,
+\]
+substitution in \pr{eq:final} gives the common summaries
+\[
+ B=1-D_c g,\qquad B_3=1-\tfrac9{10}h,\qquad C=Agh,\qquad k=B B_3+Agh .
+\]
+The choice also arranges $J_2'=J_2=J=1-Gg$, leaving only two changing active moments. In fact $J_3=1-Gh$, $Q=1-G(g+h-2gh)$, and
+\begin{equation}\label{eq:vshift}
+ V'-V=\frac{24h}{175}(0,0,1,1+g).
+\end{equation}
+
+\sub{Choose the channel weights}
+Let $p,s>0$. They control the ratios of late to early information. Take
+\[
+ a=\frac{3/10}{1+7p},\qquad b=\frac{3/10}{1+3hs/10}.
+\]
+These local scale factors are distinct from the observed $a_i$. Use the following weights.
+\begin{center}
+\begin{tabular*}{0.91\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+& Late, both models & Early, first & Early, second\\
+\midrule
+Site 2 & $a$ & $7pa$ & $49pa/3$\\
+Site 3 & $3hsb/10$ & $b$ & $5b/9$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each gain is the sum of its two weights and each early probability is the early weight divided by the sum. The first gains are $3/10$. The retentions have ratios $\ell'_2/\ell_2=3/7$ and $\ell'_3/\ell_3=9/5$. The early weights change by the reciprocal factors, leaving $a_i=d_i\ell_i$ fixed. Thus $A_i$ and $c_i$ agree across the two models.
+
+\statement{What remains.}{We still have to match $D$ with one common multiplier per model. Four freely chosen corrections to its four entries would describe a different experiment.}
+\bottom{Throughout the construction, equality is across the two models at a given scale. The law can vary with $p$.}
+
+\partpage{balance}{Four equations become one}{4.1 \quad / \quad Matching both readings}
+Scale both sides of \pr{eq:moments} by dividing by $3ab/10$. The shared part $U$ becomes
+\[
+ W=(w,\ (1+gp)hs B_3,\ (1+s)Bh,\ (1+gp)(1+s)h),\qquad w=hsk .
+\]
+The terms $M,M'$ become $14p,3500p/243$. The first entry of the following vector equality forces the displayed value of $\rho$.
+\begin{equation}\label{eq:collision}
+ W+14p V=\rho\left(W+\tfrac{3500}{243}pV'\right),\qquad
+ \rho=\frac{w+14p}{w+3500p/243}.
+\end{equation}
+Thus $0<\rho<1$. Subtracting the first-coordinate identity times $V$ shows that the remaining requirement is
+\[
+ W-wV=\frac{250}{7}(w+14p)(V'-V).
+\]
+By \pr{eq:vshift} this reduces to three scalar equations.
+\begin{align}
+ kJ&=(1+gp)B_3,\label{eq:j}\\
+ W_3-J_3w&=\tfrac{240}{49}h(w+14p),\label{eq:y3}\\
+ W_{23}-Qw&=(1+g)(W_3-J_3w).\label{eq:y23}
+\end{align}
+
+\sub{Solve in order}
+For fixed $p$ use $B$ as the remaining variable and put $g=(1-B)/D_c$. Substitution of $k$ in \pr{eq:j}, followed by cancellation of $g$, gives $AhJ=(p+D_c+GB)B_3$. Hence set
+\[
+ T=D_c+GB+p,\quad N=AJ+\tfrac9{10}T,\qquad
+ h=T/N,\quad k=A(1+gp)/N.
+\]
+Here $B_3=AJ/N$ and $BJ+gT=1+gp$. Next put
+\[
+ X=J_3+\tfrac{240}{49}h=1+\tfrac{198}{49}h,\qquad
+ Z=(18h-13)/7,\qquad \alpha=480/7 .
+\]
+Dividing \pr{eq:y3} by $h$ gives $B(1+s)-skX=\alpha p$. Finally $Q-(1+g)J_3=g Z$ and $1+gp-(1+g)B=g(p+D_c-B)$. Use these in \pr{eq:y23} and divide by $gh(1+s)$. This leaves
+\begin{equation}\label{eq:root}
+ \boxed{\quad s=\frac{B-\alpha p}{kX-B},\qquad
+ F(p,B)=p+D_c-B-\frac{s}{1+s}kZ=0 .\quad}
+\end{equation}
+All reductions reverse when the stated denominators and parameters are positive.
+\bottom{The same scalar $\rho$ rescales all four moments. No separate error law is fitted to any final pattern.}
+
+\partpage{exist}{A zero for every positive scale}{4.2 \quad / \quad Existence and continuity}
+Work on $0<p\le 1/100$ and $4/5\le B\le9/10$. All decimal endpoints in this proof are rational numbers. Substituting the endpoints in $g,J,T$ first gives
+\[
+ 0.11<g<0.23,\qquad 0.80<J<0.91,\qquad 1.56<T<1.66 .
+\]
+Use $h=1/(0.9+AJ/T)$ and $k=A(1+gp)/(AJ+0.9T)$. Bounding each positive factor separately, then using \pr{eq:root}, gives
+\[
+ 0.80<h<0.85,\qquad 0.28<k<1/3,\qquad
+ 4<X<9/2,\quad 1/5<Z<1/3,\quad 1/7<s<5 .
+\]
+In particular $kX-B>0.28\cdot4-0.9=0.22$ and $B-\alpha p\ge4/35$. Both pairs of no-copy probabilities are interior. Every denominator is positive.
+
+\sub{The sign change}
+Let $U_* = sk/(1+s)$. Rearranging $s(kX-B)=B-\alpha p$ gives $0<U_*X<B$. Thus $0<U_* Z<B/12$. At $B=4/5$ we have $F>D_c-B-B/12>0$. At $B=9/10$ we have $F<D_c+1/100-B<0$. Continuity gives a zero for each $p$.
+
+\sub{Why the selected zero varies continuously}
+For fixed $p$ the function $h$ decreases with $B$. Indeed $J_B=G/D_c$, $T_B=G$ and
+\[
+ \frac{\partial h}{\partial B}=-\frac{AG(G+p)}{D_c N^2},\qquad
+ \left|\frac{\partial h}{\partial B}\right|<1/5 .
+\]
+The numerator of $k$ decreases and $N$ increases. Consequently $X$ and $k$ both decrease and
+\[
+ U_*=\frac{B-\alpha p}{X-\alpha p/k}
+\]
+increases. It is positive and below $1/3$. While $Z$ decreases, its slope has magnitude below $18/35$. For $B_1<B_2$ on the interval, the product $U_*Z$ can therefore fall by at most $(6/35)(B_2-B_1)$. It follows that
+\begin{equation}\label{eq:secant}
+ F(p,B_1)-F(p,B_2)>\tfrac45(B_2-B_1).
+\end{equation}
+The zero $B(p)$ is unique in this interval. Moreover, for any $B$ there,
+$|B(p)-B|\le(5/4)|F(p,B)|$. Fix $B=B(p_0)$ and take $p\to p_0$. Continuity of $F$ proves continuity of $B(p)$ at every positive scale in the range.
+\bottom{Uniqueness in this calculation fixes $B$ for a chosen $p$. Different physical models still fit the resulting law.}
+
+\partpage{prescribe}{Prescribing the departure}{4.3 \quad / \quad Completing the proof}
+Use the zero $B(p)$ just proved to exist. By \pr{eq:collision} the departure in the second model is the continuous function
+\begin{equation}\label{eq:gap}
+ \eta(p)=1-\rho=\frac{98p}{3500p+243hsk},\qquad
+ p/4<\eta(p)<13p .
+\end{equation}
+Indeed the denominator lies between $98/13$ and $392$ by the preceding bounds. At the exact point
+\[
+ p_0=\tfrac7{706},\qquad B_0=\tfrac{59771}{69188},\qquad
+ g=\tfrac{219}{1412},\qquad h=\tfrac{230}{279},\qquad s=\tfrac{961}{2231},
+\]
+substitution gives $F(p_0,B_0)=0$ and $\eta(p_0)=4753/295570$. Given any $\eta$ in Theorem~1, the value at $p=\eta/13$ is strictly below $\eta$. The intermediate value theorem on $[\eta/13,p_0]$ supplies the desired $p$. We need no monotonicity in $p$.
+
+\sub{The other sign of association}
+Apply the preceding result with $\eta/(1+\eta)$ in place of $\eta$. The pair of multipliers is now $(1,1/(1+\eta))$. Multiply \emph{both} by $1+\eta$. Equation \pr{eq:moments} rescales both vectors $D$ by the same factor. All single-reading and final moments stay unchanged. The new pair therefore agrees exactly with multipliers $(1+\eta,1)$. This step changes the common law.
+
+\sub{Margins and admissibility}
+The weights give
+\[
+ u_2=\frac{p}{p+1/7},\quad u'_2=\frac{p}{p+3/49},\qquad
+ u_3=\frac{1}{1+3hs/10},\quad u'_3=\frac{1}{1+27hs/50}.
+\]
+Thus $6p<u_2<7p$, $14p<u'_2<17p$ and $0.30<u_3,u'_3<0.97$. In either construction $p<4\eta$. Also $q'_2=(3/10)(1+49p/3)/(1+7p)$ and $q'_3=(3/10)(1-4u_3/9)$. These gains lie in $[1/6,1/3]$. For such gains and $0<\lambda\le2$, every mass in \pr{eq:channels} exceeds $1/12$. For equal signs the product term is positive. For opposite signs even $1-1/3-2/9>1/3$.
+
+Finally $C=Agh>1/20$. In the first model both outsiders can be inactive and uncopied. On that event the three final signs are independent and fair, and each selected sign equals its final. Every labelled cell therefore has mass at least
+\[
+ (1-r_2)(1-r_3)gh\cdot\tfrac18\cdot\tfrac1{12}>\tfrac1{50000}.
+\]
+Equality of laws transfers the bound to the other model. This proves Theorem~1.\hfill$\square$
+\bottom{The constant $4753/295570$ is the end of a certified interval, obtained without estimating a limiting parameter.}
+
+\partpage{example}{One exact pair, then a family}{5 \quad / \quad Numerical checks}
+Here are the two explanations at $p_0=7/706$, using the positive orientation. Each column specifies the entire experiment through the error formula \pr{eq:channels}.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+& \strong{Independent errors} & \strong{Dependent errors}\\
+\midrule
+Switches $(x,r_2,r_3)$ & $(1/7,6/7,7/10)$ & $(1/3,20/21,1/2)$\\
+Copies $(t_2,t_3)$ & $(1193/1412,49/279)$ & $(7913/9884,17/155)$\\
+Early probabilities $(u_2,u_3)$ & $(49/755,291/322)$ & $(343/2461,485/578)$\\
+Gains $(q_2,q_3)$ & $(3/10,3/10)$ & $(2461/7550,289/1610)$\\
+Multiplier $\lambda$ & $1$ & $290817/295570$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The independent finite count proof keeps the original raw orientation, in which the mean error sign at site 2 is negative. Flip $Y_2$ in \emph{both} columns to compare those counts. This permutes cells and preserves equality and $\lambda$. For instance, the raw all-plus cell has mass $1245526177551/21282821840000$ on either side.
+
+\sub{Approaching independence}
+\noindent\includegraphics[width=\linewidth]{scales.pdf}\par
+\sm{Figure 2.\enspace The horizontal axis gives $p$ and the vertical axis gives dimensionless differences. Both are logarithmic. The band is the proven range $p/4<1-\lambda'<13p$. Markers show five separate calculations. The reference-rate gap stays at $4/21$. The point at $p=0.01$ goes slightly beyond the rational anchor used to certify the interval.}
+
+The script \ns{family.py} uses 96 rational bisections to enclose $B(p)$. On the search interval $h,k$ decrease and $s$ increases. Bounding their product by separate endpoint bounds encloses \pr{eq:gap}. At $p=10^{-20}$ the departure is about $9.7648\times10^{-21}$, with $u_2$ about $7\times10^{-20}$. The equalities apply at the exact zero. Rounding parameters can break them.
+\bottom{The program also checks the rational point against the two finite models, including the reading orientation.}
+
+\partpage{reading}{What can an investigator recover?}{6 \quad / \quad Inverting the observations}
+Suppose we are given a law from the strict model on \pg{model}. The appendix gives a finite calculation using the eleven quantities on \pg{moments}. This section explains why that calculation works and how it changes the interpretation of the example.
+
+\statement{Theorem 2.}{Assume $\kappa\ne0$ throughout. The law admits at most three explanations. Outside the zero set of a nonzero polynomial in the parameters, there is only one. Two explanations can occur in the interior. Knowing either gain, either early probability, either copy probability or the multiplier exactly suffices for uniqueness.}
+
+\sub{Start with a calibrated multiplier}
+The sign of $D_{23}$ is the sign of $\lambda$ because $A_2 A_3+M Q>0$. At a known $\lambda\ne0$, the vector $W=D/\lambda-U$ gives $MV$. Its first entry $M$ is positive. Dividing by $M$ recovers $J_2,J_3,Q$. The identities in \pr{eq:moments} then give
+\[
+ 1-x=\frac{2(1-J_2)(1-J_3)}{1-J_2-J_3+Q},
+ \qquad g_i=\frac{1-J_i}{1-x},\qquad
+ r_i=\frac{B_i-1+g_i}{xg_i}.
+\]
+The first denominator is $2(1-x)g_2g_3>0$. Recover $d_i=a_i/[g_i(1-r_i)]$, then $q_i$ and $u_i$. The margins and the multiplier give the entire joint error table.
+
+\sub{Let the multiplier vary}
+Instead of scanning a grid, use $h=1/|\lambda|$ as the only unknown. The residual $W$ is affine in $h$. Requiring the reconstructed model to reproduce $C$ and $M$ gives two polynomial equations. Apply the physical sign tests to their common roots. Appendix~A proves that this test is exact (\pg{app-inverse}) and that every survivor also solves a cubic in a transformed coordinate (\pg{app-cubic}).
+
+A larger $h$ forces a larger $x$, smaller copy probabilities and opposite moves in the two gains (\pg{app-order}). That ordering explains the calibration conditions. The genericity calculation on \pg{app-generic} confines every failure to an algebraic set of measure zero in parameter space. A lower-dimensional scientific model or prior can concentrate on such a set.
+
+At the rational example on \pg{example}, the monic common divisor of the two polynomials is
+\[
+ (h-1)(h-295570/290817)(h-4660/10771).
+\]
+The last root gives $M=0$ and fails the strict tests. Exactly two explanations survive. The companion \ns{inverse.py} verifies this calculation using the labelled law.
+
+\sub{A calibration interval can still fail}
+In Theorem~1, $q_2=3/10$ and $q'_2-q_2=2u_2/5$. Any fixed interval containing $3/10$ in its interior can contain both values, even with the full reference gap. Meanwhile $q_3-q'_3=2u_3/15>0.04$. Calibrating both gains to narrow intervals would exclude this particular pair. The theorem does not describe what then happens to every other pair.
+\bottom{The result assumes two shared outsiders. The case $\kappa=0$ removes the entire double-reading vector.}
+
+\partpage{stability}{How timing limits ambiguity}{7 \quad / \quad Sensitivity to the error law}
+\statement{Proposition 3.}{For two explanations of the same law, order $|\lambda|\ge|\lambda'|>0$ and put $\beta=1-|\lambda'|/|\lambda|$. Using the first explanation's early probabilities,
+\[
+ 0\le x'-x\le\frac{2\beta}{C u_2u_3}.
+\]
+If \emph{every} competing explanation has $u_i\ge e_i>0$ and $|1-\lambda|\le\delta<1$, then
+\begin{equation}\label{eq:diam}
+ \operatorname{diam}\{x\}\ \le\ \min\!\left\{1,\frac{4\delta}{(1+\delta)C e_2e_3}\right\}.
+\end{equation}}
+
+The lower bound follows from the ordering on \pg{app-order}. To prove the upper bound, write $W=MV$ and define $l_i=W_0-W_i=M(1-x)g_i$ and $p_W=W_0-W_2-W_3+W_{23}=2M(1-x)g_2g_3$. Then $1-x=2l_2l_3/(M p_W)$, invariant under positive scaling of $W$. Since $(1-\beta)W'=W+\beta U$,
+\[
+ \frac{1-x'}{1-x}=
+ \frac{\big(1+\beta(U_0-U_2)/l_2\big)\big(1+\beta(U_0-U_3)/l_3\big)}
+ {(1+\beta U_0/M)(1+\beta p_U/p_W)} ,
+\]
+where $p_U=U_0-U_2-U_3+U_{23}=(A_2-c_2 B_2)(A_3-c_3 B_3)+c_2c_3 C>0$.
+
+All factors, including the reciprocals, are positive. Reducing each factor above one to one gives a lower bound. For factors in $[0,1]$ the deficit of their product from one is at most the sum of their deficits. Use $1-(1+a)^{-1}\le a$ for $a\ge0$. Writing $z_+=\max(z,0)$ gives
+\[
+ x'-x\le\frac{\beta}{M g_2g_3}
+ \left[(1-x)g_2g_3 U_0+\frac{p_U}2+g_3(U_2-U_0)_++g_2(U_3-U_0)_+\right].
+\]
+Every $U_i$ lies in $[0,q_2q_3]$. Replacing the multipliers at most one inside the brackets by one bounds the bracket by
+\[
+ \tfrac12\{U_{23}+U_0+|U_2-U_0|+|U_3-U_0|\}\le2q_2q_3 .
+\]
+Now $M g_2g_3=q_2q_3 u_2u_3 C/(1-x^2)$. Substituting gives the pairwise bound. Using $\beta\le2\delta/(1+\delta)$ gives the diameter bound \pr{eq:diam}.\hfill$\square$
+
+\sub{What the bound says}
+At $C=1/10$, $e_2=e_3=1/2$ and $\delta=10^{-4}$, the diameter is at most $160/10001$, about $0.016$. These are hypothetical inputs. The bound can also be vacuous. In Theorem~1 the first early probability decreases on the same scale as the departure, so the ratio need not shrink.
+\bottom{This is a bound on ambiguity given an exact population law. It does not include sampling error.}
+
+\partpage{decision}{What more samples can and cannot do}{8 \quad / \quad Statistical consequences}
+Imagine estimating $x$ from $n$ independent draws. Write $\mathcal R_P(x)$ for the expected absolute error of an estimator under a sample law $P$. The same routine two-point argument yields three quite different statements here.
+
+\sub{An elementary inequality}
+For any two laws $P,Q$ and target values $x,x'$,
+\[
+ \mathcal R_P(x)+\mathcal R_Q(x')\ \ge\ |x-x'|\{1-\TV(P,Q)\}.
+\]
+At each outcome, multiply the triangle inequality by the smaller probability mass and sum. This also permits a randomized estimate by averaging over its conditional randomization. The sum of the smaller masses is $1-\TV(P,Q)$.
+
+\sub{A fixed pair that no sample separates}
+Fix one particular $\eta$ in Theorem~1 and the matching pair it supplies. The product laws agree for every $n$. Thus on that pair the smallest possible maximum risk is
+\[
+ \tfrac12\left(\tfrac13-\tfrac17\right)=\tfrac2{21}.
+\]
+The constant estimate $5/21$, the midpoint, attains it. Even an oracle that returns the population law gives the same answer in both models.
+
+\sub{Exact independence can still give poor uniform performance}
+In the negative-association construction, replace $\lambda'=1-\eta$ by one while keeping the rival's two gains fixed. Now both models have independent errors. Their laws differ by Theorem~2. Yet the one-draw variation distance is at most $\eta q_2'q_3'/2$. Only the rival's error table changed, and averaging over the same observation mechanism cannot increase variation distance. Replacing one factor at a time bounds the distance for $n$ draws by $n\eta q_2'q_3'/2$.
+
+For any fixed finite $n$, let $\eta$ tend to zero. The supremum risk over the independent class remains at least $2/21$, even along designs with the stated contrast and gain margins. The adverse pair can now depend on $n$. Pointwise identification survives.
+
+\sub{Without a lower limit on the final contrast}
+There is an even simpler obstruction. Set $r_2=r_3=\varepsilon$, the copies and timings to $1/2$, the gains to $3/10$ and both errors independent. Compare $x=\varepsilon$ with $x'=1-\varepsilon$ for $0<\varepsilon<1/2$. On the event that both outsiders are inactive in every draw, the laws agree because the realized $R$ is fair. They share mass at least $(1-\varepsilon)^{2n}$. Letting $\varepsilon\to0$ shows the unrestricted worst-case absolute risk is at least $1/2$, attained by the constant $1/2$. Here $C$ tends to zero.
+\bottom{Only the first comparison uses one fixed pair with different rates and exactly equal laws at every sample size.}
+
+\partpage{prior}{What earlier results already explain}{9 \quad / \quad Scope and attribution}
+\sub{Why consider this particular experiment?}
+Copying and noisy records create different opportunities for dependence. One acts on the final signs, the other on the reports. In the earlier DeepRoots working paper \cite{pairs}, Propositions~6 and~7 treat the two relaxations separately. For shared outsiders, at most one copying site permits recovery even with dependent errors when $\kappa\ne0$. With independent errors, the rates remain identifiable even if both sites can copy. Here we impose neither restriction. The ambiguity involves \emph{one} exogenous error table per model for all four final patterns relative to the reference.
+
+\sub{A simpler mechanism with a similar warning}
+Dependence between diagnostic tests can bias prevalence estimates \cite{vacek}. The four-cell covariance parameterization is standard \cite{dendukuri}. Jones and colleagues \cite{jones} describe a line of equivalent mixture endpoints, crediting Johnson and Hanson for the two-population case. Here is a direct consequence in that simpler setting.
+
+Let two product tables $P_0,P_1$ for binary indicators differ in their means by $b_1,b_2$. At $P_z=(1-z)P_0+zP_1$ the covariance is $z(1-z)b_1b_2$. The observed mixture $P_{1/3}$ can also be written $(5/6)P_{1/4}+(1/6)P_{3/4}$. Make $b_1$ small. The new endpoints then have arbitrarily weak dependence while the mixing weight changes by $1/6$. This observation needs no copying model.
+
+Why does the same line argument not settle our question? Group the observations by $(RF_2,RF_3)$ and code the responses as $(F_2Y_2,F_3Y_3)$. The cross-covariance matrix between the two vectors is
+\[
+ \begin{pmatrix}-B_2 a_2&0\\0&-B_3 a_3\end{pmatrix}
+\]
+by \pg{moments}. Its rank is two. If all conditional response tables were mixtures of two fixed tables, both conditional means would be affine in a single mixing weight and the rank would be at most one. This excludes this direct representation with these labels. It leaves other latent representations open.
+
+\sub{Other forms of equivalence}
+Bowden and Veitch \cite{bowden} give receiver-law equivalence for jump-independent models on strictly binary trees with interior transformed link probabilities. In evolution models, changing rate distributions can preserve observable laws at different relative durations \cite{warnow,evans}. Deaner \cite{deaner} proves a nonshrinking identified-set bound even at a fixed law under specific infinite-dimensional assumptions with positive radii. Our ambiguity occurs across a changing family of finite laws with linked timing, a reused baseline and two copies of a realized reference.
+\bottom{We claim the stated constrained construction and inverse. Priority for this formulation remains uncertain.}
+
+\partpage{checks}{What the proofs check}{10 \quad / \quad Verification and limits}
+\sub{The real-valued theorem}
+The Lean~4 development starts from the probabilities of the primitive branches. Its definition of \ns{experiment} mixes the two copy and timing decisions, conditions on the same error pair, and averages over both fair source signs. A site with its switch off uses one private sign twice. Every equality of observation laws is pointwise in five Boolean arguments.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}L@{}}
+\toprule
+\strong{Lean declaration} & \strong{Scope}\\
+\midrule
+\ns{Near.below}, \ns{Near.above} & The two prescribed departures in Theorem~1. The fields of \ns{Near.Agreement} give timing, contrast and cell bounds and equality of all 32 masses.\\
+\ns{Near.near\_independence} & For each positive tolerance, an exact rival strictly within it.\\
+\ns{Near.experiment\_sum} & The probabilities of the labelled experiment sum to one.\\
+\ns{Near.calibrated} & In the formal subfamily, the same law and same multiplier imply identical model parameters.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The formal subfamily has $1/6\le q_i\le1/3$ and $0<\lambda\le2$. It suffices for the existence proof. The calibration argument in the paper covers a wider range. The unknown-multiplier inverse, the cubic bound, genericity, Proposition~3 and the statistical consequences are written proofs. The Lean files do not certify these results or the Python implementation.
+
+\sub{A second route at the rational point}
+A separate Lean development uses integer counts and no math library. It checks equality by cross multiplication in every cell at the example on \pg{example}. The Python companion enumerates the elementary choices and also computes the law by conditioning. A generated list of integer count equalities is checked against the finite Lean definition. The link from this raw example to the continuous family uses rational substitution and the sign permutation.
+
+\sub{How far the interpretation travels}
+Everything assumes one jointly observed five-sign vector per draw. There is no result here for two independently assembled lists of observations, unknown site labels, an endogenous error process, or unmodelled dependence across draws. In historical linguistics, an early record requires its own evidence about timing, provenance and the reading process. We have assumed those mechanisms for a theoretical comparison. We have fitted no language data.
+
+\smallskip
+\href{https://github.com/Shagai/DeepRoots/tree/main/near-independence}{\strong{Companion guide, proofs and reproducible calculations}}\quad
+\href{https://github.com/Shagai/DeepRoots}{\sm{github.com/Shagai/DeepRoots}}
+\bottom{The companion records the Lean and mathlib revisions and separates the two proof audits.}
+
+\input{inverse}
+\input{references}
+\end{document}

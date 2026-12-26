@@ -1,0 +1,165 @@
+\partpage{app-inverse}{Reconstructing every explanation}{Appendix A \quad / \quad The inverse}
+Take an exact law from the shared-outsider model. Require positive gains, strictly interior switch, copy and timing probabilities, and four positive error masses throughout. Since $D_{23}=\lambda(A_2A_3+MQ)$ with $A_2A_3+MQ>0$, the law fixes $\epsilon=\operatorname{sign}D_{23}=\operatorname{sign}\lambda$. We assume $\epsilon\ne0$.
+
+\sub{Two polynomial equations in one unknown}
+The pairs fix $B_i,C,k,c_i,a_i,A_i$ and hence $U$. Try $h=1/|\lambda|>0$. By \pr{eq:moments} the residual $W=h\epsilon D-U$ must equal $MV$. Write $W=(M,e_2,e_3,e_{23})$, put $b_i=1-B_i$ and let $j$ be the other outsider. Form
+\[
+\begin{aligned}
+ p&=M-e_2-e_3+e_{23}, & l_i&=M-e_i, & f_i&=e_i-B_i M,\\
+ H&=Mp-2l_2l_3, & L&=Mp-l_2l_3, & n_i&=p-2b_i l_j .
+\end{aligned}
+\]
+Here $l_i$ is a difference of moments, distinct from the retention $\ell_i$. Take common real roots of
+\begin{equation}\label{eq:inverse-polynomials}
+ P=CH^2-Ln_2n_3=0,\qquad S=p^2 f_2 f_3-a_2a_3 M n_2 n_3=0 .
+\end{equation}
+Both degrees are at most four. Require $h,M,p,H,f_i,n_i>0$ and $2l_i>p$ for both sites. Set
+\[
+\begin{aligned}
+ x&=\frac{H}{Mp}, & g_i&=\frac{p}{2l_j}, & t_i&=1-g_i, & r_i&=\frac{M n_i}{H}, & \ell_i&=\frac{p f_i}{H},\\
+ d_i&=\frac{a_i}{\ell_i}, & q_i&=c_i+d_i, & u_i&=\frac{d_i}{q_i}, & \lambda&=\frac{\epsilon}{h}.
+\end{aligned}
+\]
+Require $q_i<1$ at both sites and all four error masses in \pr{eq:channels} positive at $\kappa=\lambda q_2q_3$.
+
+\sub{Why the test is exact}
+At a solution $e_i=MJ_i$ and $e_{23}=MQ$. Inserting $J_i,Q$ and \pr{eq:final} gives
+\[
+\begin{aligned}
+ l_i&=M(1-x)g_i, & p&=2M(1-x)g_2g_3, & L&=M^2(1-x^2)g_2g_3,\\
+ f_i&=Mx\ell_i, & n_i&=p x r_i, & H&=Mp x.
+\end{aligned}
+\]
+These identities yield the signs and recovery formulas. They also give
+\[
+ P=M^2p^2x^2\big[C-(1-x^2)g_2g_3r_2r_3\big],\qquad
+ S=Mp^2x^2\ell_2\ell_3\big[M-d_2d_3r_2r_3\big].
+\]
+Both brackets vanish by the definitions of $C$ and $M$.
+
+Conversely the signs give $0<x,g_i<1$. Since $H-Mn_i=2l_j f_i>0$, we have $0<r_i<1$ and $g_i(1-r_i)=\ell_i$. Now $n_i=pxr_i$ gives $b_i=g_i(1-xr_i)$. Substitution gives $l_i=M(1-x)g_i$ and $p=2M(1-x)g_2g_3$, hence $e_i=MJ_i$ and $e_{23}=MQ$.
+
+This restores the identities and factorizations above. The prefactors are positive, so $P=S=0$ enforces the required $C$ and $M$. Since $c_i,a_i>0$, the recovered timings are interior. With the error table checked, the reconstructed parameters match every moment and hence all 32 probabilities.
+\bottom{Fixing any nonzero multiplier fixes the trial value of $h$. At most one explanation can then survive.}
+
+\partpage{app-order}{How two solutions must differ}{Appendix A \quad / \quad Ordering and calibration}
+As $h$ rises, $x$ rises, both copy probabilities fall and the two gains move in opposite directions.
+
+\sub{Copy odds from three cells}
+For any vector $w$ in the order of $D$, write
+\[
+ [w]_{st}=\tfrac14(w_0+s w_2+t w_3+st w_{23}),\qquad s,t\in\{-1,1\}.
+\]
+Given both outsider switches are on, $[V]_{st}$ is the probability of $(RF_2,RF_3)=(s,t)$. With probability $(1-x)/2$ the reference disagrees with its block sign. Then each copy gives a plus and each missed copy a minus. On agreement both signs are plus. Thus
+\[
+ [V]_{--}=\frac{1-x}{2}g_2g_3,\qquad
+ \frac{[V]_{+-}}{[V]_{--}}=\frac{t_2}{g_2},\qquad
+ \frac{[V]_{-+}}{[V]_{--}}=\frac{t_3}{g_3}.
+\]
+The corresponding forms of $U$ have a useful sign pattern. Expanding the product gives
+\[
+ 4[U]_{st}=st A_2 A_3\,\mathbb E\!\left[
+ \left(1+s\frac{c_2}{A_2}RF_2\right)
+ \left(1+t\frac{c_3}{A_3}RF_3\right)\right].
+\]
+Since $0<c_i<A_i$, both factors are positive. Thus $[U]_{--}>0$ and $[U]_{+-},[U]_{-+}<0$.
+
+\sub{Comparing two roots}
+Suppose $h$ and $h'>h$ both pass the test. Put $\alpha=h'/h$. The residuals obey
+\[
+ W'=\alpha W+(\alpha-1)U,\qquad W=MV,\quad W'=M'V'.
+\]
+Relative to $\alpha W$, the $--$ entry increases and both off-diagonal entries decrease. Both copy odds therefore fall, so $t'_i<t_i$. Since $B_i-t_i=xg_i r_i>0$, the identity
+\[
+ C=(x^{-2}-1)(B_2-t_2)(B_3-t_3)
+\]
+forces $x'>x$. In particular, distinct roots give distinct physical rate vectors.
+
+\sub{Why both gains change}
+We have $[W']_{--}>\alpha[W]_{--}$. Substituting for $M$ and using \pr{eq:final} gives
+\[
+ [W]_{--}=\frac{C d_2d_3}{2(1+x)},\qquad
+ \frac{d'_2d'_3}{d_2d_3}>\alpha\frac{1+x'}{1+x}>1.
+\]
+Set $w_i=(1-x)g_i r_i=b_i-\ell_i$. Since $w_2w_3=C(1-x)/(1+x)$ falls, some $w_i$ falls. Its $\ell_i$ rises, so $d_i=a_i/\ell_i$ falls. Then $d_j$ rises. The $c_i$ are fixed, so the gains move in opposite directions.
+
+Thus either copy probability, the reference rate, either gain or the ratio $q_2/q_3$, if known exactly, suffices for uniqueness. One known timing also suffices since $q_i=c_i/(1-u_i)$.
+\bottom{The ordering uses $h=1/|\lambda|$ and applies to either sign of the nonzero multiplier.}
+
+\partpage{app-cubic}{Why a fourth solution is impossible}{Appendix A \quad / \quad Finiteness}
+The degree bounds in \pr{eq:inverse-polynomials} alone leave open whether both polynomials might vanish identically or share four admissible roots. We derive a cubic whose leading coefficient is always strictly negative.
+
+\sub{A coordinate that distinguishes all roots}
+Recall that $p=4[W]_{--}$ with $W=h\epsilon D-U$. At any solution $h\epsilon D=U+MV$, so $[\epsilon D]_{--}>0$. Thus $p$ is strictly increasing and affine in $h$. Where $p>0$, put
+\[
+ \tau=\frac{2a_2a_3}{p},\qquad
+ v_i=\frac{2b_i l_j}{p},\qquad
+ z=\frac{2b_2b_3M}{p},\qquad
+ \gamma=\frac{C}{b_2b_3}.
+\]
+The coordinate $\tau$ decreases strictly with $h$. Each of $v_2,v_3,z$ is affine in $\tau$, since its numerator is affine in $h$ and hence in $p$.
+
+Both $v_i$ have strictly positive slopes in $\tau$. Indeed
+\[
+ v_2=b_2\left(1+\frac{[W]_{+-}}{[W]_{--}}\right),\qquad
+ v_3=b_3\left(1+\frac{[W]_{-+}}{[W]_{--}}\right).
+\]
+Since $0<t_i<1$, all three forms of $W$ in these ratios are positive at a solution and, by continuity, in a neighborhood of it. Within that neighborhood, $W'=(h'/h)W+(h'/h-1)U$ still holds for $h'>h$, even away from the roots. The sign pattern of $U$ makes both ratios strictly decrease with $h$. This proves the slope claim even if the law has only one solution.
+
+\sub{Eliminating the physical rates}
+At a solution, the reconstruction gives
+\[
+ v_i=\frac{b_i}{g_i}=1-xr_i,\qquad
+ z=\frac{v_2v_3}{1-x},\qquad
+ \tau=\frac{(1-r_2)(1-r_3)}{(1-x)r_2r_3}.
+\]
+Since $\gamma z=(1+x)r_2r_3$ and $z-v_2v_3=xz$, the quadratic
+\[
+ T=\gamma(z-v_2v_3)-(1-v_2)(1-v_3)
+\]
+equals $xr_2r_3$ there. Consequently
+\[
+ z-1=\frac{x(1-r_2-r_3+xr_2r_3)}{1-x}=(\tau-1)T.
+\]
+Every admissible solution therefore satisfies $G(\tau)=(\tau-1)T-(z-1)=0$. The coefficient of $\tau^3$ is $-(1+\gamma)(dv_2/d\tau)(dv_3/d\tau)<0$. This proves the bound of three.
+
+For a positive root of $G$, recover $h=(2a_2a_3/\tau+4[U]_{--})/(4[\epsilon D]_{--})$ and apply both equations in \pr{eq:inverse-polynomials} and all feasibility checks. A cubic root alone need not give a solution.
+\bottom{Two admissible solutions occur. Whether three can occur remains open.}
+
+\partpage{app-generic}{Why uniqueness is generic}{Appendix A \quad / \quad An algebraic certificate}
+Use the continuous coordinates $(x,r_2,r_3,t_2,t_3,u_2,u_3,q_2,q_3,\lambda)$ in the strict model with $\lambda\ne0$. We show that all points with a second explanation lie in the zero set of a single nonzero polynomial in these coordinates.
+
+\sub{Removing the known root}
+Fix a true parameter point and mark its quantities with a star. Write $\alpha=h|\lambda_*|$. The residual becomes
+\[
+ W=\alpha(U+M_*V_*)-U.
+\]
+In this variable the coefficients of $P,S$ in \pr{eq:inverse-polynomials} are polynomial in the true coordinates and independent of $\lambda_*$. Both polynomials vanish at $\alpha=1$. Divide each by $\alpha-1$ to obtain $P_1,S_1$ of degree at most three. Their coefficients are still polynomial in the coordinates.
+
+Consider the linear map
+\[
+ (f,g)\longmapsto fP_1+gS_1,\qquad \deg f,\deg g\le 2 ,
+\]
+into polynomials of degree at most five. In the monomial bases the matrix has six rows and six columns. Its entries are coefficients of $P_1,S_1$ or zero, so its determinant is polynomial in the coordinates. A second explanation requires a different $h$, hence a common root $\alpha\ne1$ of $P_1,S_1$. Every polynomial in the image vanishes there, so the constant polynomial $1$ is missing. Hence the determinant must vanish.
+
+\sub{One check modulo seven}
+Choose the interior point
+\[
+ x=\tfrac12,\quad (r_2,r_3)=(\tfrac13,\tfrac23),\quad
+ (t_2,t_3)=(\tfrac15,\tfrac14),\quad (u_2,u_3)=(\tfrac13,\tfrac12),
+ \quad q_2=q_3=\tfrac13,\quad \lambda_*=\tfrac12 .
+\]
+The smallest error mass is $7/72$. Here $B_2=1/3$, $B_3=1/2$, $C=1/10$ and $a_2a_3=1/405$. All denominators are invertible modulo seven. In this field use $h=2\alpha$ to obtain
+\[
+ W=(3h+4,6,1,h+1),\qquad
+ n_2=1,\quad n_3=h,\quad H=h^2-3h+4,\quad L=3h^2+5.
+\]
+Dividing by $h-2$ gives
+\[
+ \frac{P}{h-2}=5h^3+5h^2+4h+2,\qquad
+ \frac{S}{h-2}=h(3h^2+5h+3).
+\]
+The quadratic has discriminant $3$, a nonsquare. The first cubic has nonzero constant term and remainder $3h+3$ modulo that quadratic. The two cubics are coprime. Since $h=2\alpha$ and $h-2=2(\alpha-1)$, the same holds for $P_1,S_1$. Thus $fP_1+gS_1=0$ forces $P_1$ to divide $g$, giving $g=f=0$ by the degree bounds. The determinant is nonzero modulo seven, hence nonzero over the rationals at this point.
+
+The exceptional set has empty interior and Lebesgue measure zero. Indeed, slice along one coordinate. Each line has only finitely many polynomial zeros unless all coefficients vanish, a lower-dimensional exception by induction. The same certificate works for either sign of $\lambda_*$.
+\bottom{Genericity concerns the full parameter space. It gives no stability bound or frequency under a chosen prior.}

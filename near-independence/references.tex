@@ -1,0 +1,78 @@
+\partpage{refs}{References}{Reading guide \quad / \quad Sources}
+\begingroup\small
+\renewcommand{\section}[2]{}
+\newcommand{\sourceguide}{\par\nobreak\vspace{1.5pt}\noindent}
+\begin{thebibliography}{8}
+\setlength{\itemsep}{14pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{pairs}
+DeepRoots research project (2026).
+\href{https://github.com/Shagai/DeepRoots/blob/3bfeb446e3f3987e622ca2cfd5525d9ff7c2688d8343ace445ecef8b2b84f56f/pairs-rates/paper.pdf}{When Pairs Reveal Groups but Hide Rates}.
+Working paper v0.6, 21~December.
+\sourceguide
+Proposition~6 (p.~13) allows dependent reversals with at most one copying site.
+Proposition~7 (p.~15) allows both sites to copy with independent reversals.
+
+\bibitem{jones}
+G.~Jones, W.~O.~Johnson, T.~E.~Hanson and R.~Christensen (2010).
+\href{https://doi.org/10.1111/j.1541-0420.2009.01330.x}{Identifiability of Models for Multiple Diagnostic Testing in the Absence of a Gold Standard}.
+\emph{Biometrics} 66(3), 855--863.
+\sourceguide
+Sections~3.3.1--3.3.2 of the University of New Mexico manuscript show how dependence lets the endpoints move along a line.
+The authors credit the two-population argument to W.~O.~Johnson and T.~E.~Hanson (2005), pp.~131--134 of the
+\href{https://doi.org/10.1214/088342305000000098}{discussion of P.~Gustafson}, \emph{Statistical Science} 20(2).
+
+\bibitem{dendukuri}
+N.~Dendukuri and L.~Joseph (2001).
+\href{https://doi.org/10.1111/j.0006-341X.2001.00158.x}{Bayesian Approaches to Modeling the Conditional Dependence Between Multiple Diagnostic Tests}.
+\emph{Biometrics} 57(1), 158--167.
+\sourceguide
+In \href{https://joseph.research.mcgill.ca/publications/Methodological/conddep_diag.pdf\#page=3}{\S2, p.~160, equations (1)--(2)}, the authors express the four cell probabilities in each class through the margins and a covariance.
+They then assume that both covariances are positive.
+
+\bibitem{vacek}
+P.~M.~Vacek (1985).
+\href{https://doi.org/10.2307/2530967}{The Effect of Conditional Dependence on the Evaluation of Diagnostic Tests}.
+\emph{Biometrics} 41(4), 959--968.
+\sourceguide
+We use the \href{https://pubmed.ncbi.nlm.nih.gov/3830260/}{abstract} for the warning that dependence can bias prevalence estimates in either direction.
+Dendukuri and Joseph credit Vacek for the cell formula.
+
+\bibitem{bowden}
+R.~Bowden and D.~Veitch (2018).
+\href{https://doi.org/10.1109/TIT.2017.2739779}{Finding the Right Tree: Topology Inference Despite Spatial Dependences}.
+\emph{IEEE Transactions on Information Theory} 64(6), 4594--4609.
+\sourceguide
+For equality of receiver laws in jump-independent models on strictly binary trees see
+Theorem~1 in the authors' camera-ready manuscript, \S V.C, or
+\href{https://opus.lib.uts.edu.au/bitstream/10453/122332/4/spatialloss_revised.pdf\#page=11}{Theorem~3 in the UTS revision, \S VII.C}.
+Both require every transformed link probability in equation~(11) to lie in $(0,1)$.
+
+\bibitem{deaner}
+B.~Deaner (2025).
+\href{https://doi.org/10.1257/aer.20231765}{The Trade-Off between Flexibility and Robustness in Instrumental Variables Analysis}.
+\emph{American Economic Review} 115(11), 3975--3998.
+\sourceguide
+In the \href{https://discovery.ucl.ac.uk/id/eprint/10212017/2/MANUSCRIPT.pdf\#page=6}{UCL manuscript, Theorem~II.1, Class~3}, the diameter at a fixed law is at least $2\min(r_h,r_u)$ for every allowance $b>0$.
+This bound is nonzero when $r_h,r_u>0$.
+Assumption~1.2 requires an injective, compact, infinite-dimensional operator.
+
+\bibitem{warnow}
+T.~Warnow, S.~N.~Evans, D.~Ringe and L.~Nakhleh (2004).
+\href{https://statistics.berkeley.edu/tech-reports/659}{Stochastic models of language evolution and an application to the Indo-European family of languages}.
+UC Berkeley, Technical Report~659.
+\sourceguide
+In the \href{https://www.stat.berkeley.edu/users/evans/659.pdf\#page=23}{lexical clock example, \S9, pp.~22--24}, the authors vary the distribution of rates across characters to match observable probabilities at unequal relative edge durations.
+
+\bibitem{evans}
+S.~N.~Evans and T.~Warnow (2004).
+\href{https://ieeexplore.ieee.org/document/1377141/}{Unidentifiable divergence times in rates-across-sites models}.
+\emph{IEEE/ACM Transactions on Computational Biology and Bioinformatics} 1(3), 130--134. DOI 10.1109/TCBB.2004.34.
+\sourceguide
+In \href{https://www.stat.berkeley.edu/users/evans/668.pdf\#page=4}{UC Berkeley Technical Report~668, pp.~3--4 and 11}, ambiguity occurs arbitrarily close to gamma distributions of the scale factor.
+The authors leave open how far apart the edge lengths can be.
+
+\end{thebibliography}
+\endgroup
