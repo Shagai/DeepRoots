@@ -1,6 +1,22 @@
 # DeepRoots
 
-What can observations tell us about the history that produced them? These three mathematical studies use small probability models to examine how much we can learn, even with an ideal decision rule. None of these studies tests a language family.
+What can observations tell us about the history that produced them? These four mathematical studies use small probability models to examine how much we can learn, even with an ideal decision rule. None of these studies tests a language family.
+
+## Which Independence Makes Two Readings Enough?
+
+**Working paper · 27 December 2026**
+
+[Read the paper](paired-readings/paper.pdf) · [Proof and reproducibility guide](paired-readings/README.md) · [Download the companion ZIP](https://raw.githubusercontent.com/Shagai/DeepRoots/main/downloads/paired-readings-2026-12.zip)
+
+What if we have two readings of the same site? One guarantee concerns the stage selected by each reading. Another concerns the mistakes made when recording that stage. With the relevant guarantee named at each site and nonzero error product means, the model identifies five rates. If the guarantee stays unnamed, **the same 40 probabilities can fit reference rates of 1/3, 5/11, 1/2 and 3/5**.
+
+[Theorem 1](paired-readings/proof/Transfer.lean) lets us start with any two rate vectors that fit the final observations. We can choose readings that make the two explanations agree exactly, even with every timing and error cell arbitrarily close to its own independent probability in relative terms. The local tables can vary with the pair and tolerance. [Theorem 2](paired-readings/proof/Stability.lean) bounds the ambiguity when early readings have a guaranteed chance of occurring and the final observations retain enough information.
+
+Run `python3 -IB paired-readings/check.py` for the exact example. This AI-assisted study has had internal checks only. Pages 15–17 explain the connection to established methods and what the Lean proof covers. We make no priority claim.
+
+**Companion ZIP SHA-256**
+
+`71694df4712514138eb1dd9534e5ab7c23bbb2e27e7cabd1b60bebf844a5ff70`
 
 ## Nearly Independent Errors, Exactly Equal Laws
 

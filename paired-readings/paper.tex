@@ -1,0 +1,504 @@
+% DeepRoots mathematical working paper. Rebuild with render.py.
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=22pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage[scaled=0.97]{sourcesanspro}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{microtype,booktabs,graphicx,array,tabularx,enumitem,xcolor,fancyhdr}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{143243}
+\definecolor{teal}{HTML}{00655F}
+\definecolor{rust}{HTML}{A64228}
+\definecolor{subtle}{HTML}{435B6C}
+\definecolor{edge}{HTML}{B4C8CD}
+\definecolor{wash}{HTML}{EAF5F3}
+\hypersetup{pdftitle={Which Independence Makes Two Readings Enough?},
+ pdfauthor={DeepRoots research project},pdfsubject={A fixed-final-law ambiguity and a stability bound for three marginal panels},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.115}
+\setlength{\emergencystretch}{1em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sm}[1]{{\sffamily\small\color{subtle}#1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\sub}[1]{\par\addvspace{10pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\statement}[2]{\par\addvspace{3pt}\begingroup\setlength{\fboxsep}{9pt}%
+ \noindent\colorbox{wash}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\key{#1}\enspace #2}}%
+ \par\endgroup\addvspace{4pt}}
+\newcommand{\band}[1]{\par{\sffamily\bfseries\footnotesize\color{teal}\MakeUppercase{#1}}\par}
+\newcommand{\partpage}[3]{\clearpage\phantomsection\pdfbookmark[1]{#2}{#1}\label{#1}%
+ \band{#3}\vspace{1pt}{\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\bottom}[1]{\vfill\hrule height 0.35pt\relax\smallskip{\sffamily\small\color{subtle}#1\par}}
+\newcommand{\ns}[1]{\texttt{#1}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\pr}[1]{\textup{(\ref{#1})}}
+\renewcommand{\arraystretch}{1.2}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=17pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}DeepRoots\enspace\textcolor{teal}{/}\enspace Mathematical studies}
+\fancyhead[R]{\sffamily\small\color{rust}Working paper\quad December 2026}
+\fancyfoot[L]{\sffamily\small\color{subtle}Which Independence Makes Two Readings Enough?}
+\fancyfoot[R]{\sffamily\small\color{subtle}Methods note \quad\textcolor{teal}{/}\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{edge}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+
+\newcommand{\indT}{\mathsf T}
+\newcommand{\indE}{\mathsf E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kap}{\kappa}
+\newcommand{\dd}{\mathop{\mathrm d\!}}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\smaller}[1]{{\sffamily\small\color{ink}#1}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Which Independence Makes Two Readings Enough?}{start}
+\band{Identification \quad / \quad Repeated measurements \quad / \quad Copying}
+\vspace{9pt}
+{\sffamily\bfseries\fontsize{32}{34}\selectfont Which Independence Makes\\[1pt] Two Readings Enough?\par}
+\vspace{5pt}
+{\sffamily\fontsize{15}{18}\selectfont\color{subtle}An exact ambiguity and a stability bound for three marginal tables\par}
+\vspace{7pt}
+\strong{DeepRoots research project}\hfill\sm{27 December 2026}
+\par\smallskip\hrule height .6pt\medskip
+
+\sub{Abstract}
+Two readers can choose their sources independently yet make related mistakes. They can also make independent mistakes while reading the same source. Does it matter which guarantee we have?
+
+We study a copying model with binary signs. A final table links three sites. Two more tables each contain a pair of local readings whose timing and accuracy are unknown. Assuming nonzero mean products of error signs, specifying which pair is independent at each site identifies all five switching and copying probabilities. Knowing only that one pair is independent leaves up to four answers.
+
+\textbf{Fix the final table and choose any two compatible rate vectors.} We can give the first independent timing and the second independent errors at both sites, with exactly the same observations. For each cell of every timing and error table, the ratio of its probability to the product of its own marginal probabilities can lie arbitrarily close to one. The local tables may vary with the chosen pair and tolerance. One lower bound on an early probability per changed site limits this ambiguity when the final table retains enough information.
+
+\medskip
+\includegraphics[width=\linewidth]{choices.pdf}
+
+\sm{\textbf{One example, four information sets.} Each row uses the same 40 observed probabilities. The middle rows leave the rule unnamed. A rule guarantees either independent stage choices or independent errors. The last row permits both kinds of dependence, with both endpoints excluded. See \pg{four} and \pg{interval}.}
+
+\bottom{AI-assisted mathematical working paper. Internal checks only. No language data, empirical classification or claim of priority. Formal coverage and sources appear on \pg{verification} and \pg{sources}.}
+
+\partpage{experiment}{Three tables, two kinds of independence}{01 \quad The experiment}
+A reading can refer to an early state or to a final one. It can also record the chosen state incorrectly. We ask how much one can learn if the complete population distributions of the following observations are known.
+
+\includegraphics[width=\linewidth]{panels.pdf}
+
+\sm{\textbf{Observation design.} Read each row as one joint distribution on labelled signs. A dash means the sign is unobserved. The reference and final signs are error-free. Local readings from different sites never appear in one row.}
+
+\sub{A switch, a baseline and a copy}
+Each sign takes values $-1,+1$. A fair sign has equal probability of either value. Draw fair block sign $D$, three fair baseline signs $U_1,U_2,U_3$ and fair outsider signs $P_2,P_3$. The outsiders either share a single sign or have separate independent signs. Apart from that choice, these sources are mutually independent. Draw fresh independent switches and copy flags independently of these signs.
+
+\begin{enumerate}
+\item The reference $R$ takes $D$ with probability $x$ and $U_1$ otherwise.
+\item At site $i=2,3$ the switch is active with probability $r_i$. When active the early and pre-copy signs are $(X_i,H_i)=(P_i,D)$. When inactive they are $(U_i,U_i)$, reusing the \emph{same} baseline.
+\item With probability $t_i$ set $F_i=R$, copying the realized reference even if $R\ne D$. Otherwise set $F_i=H_i$.
+\end{enumerate}
+All five rates $(x,r_2,r_3,t_2,t_3)$ are strictly between zero and one. We call these the physical rates to distinguish them from the reading parameters.
+
+\sub{The population matters}
+Separate samples may supply the panels only under common physical parameters and a common population. Matching overlapping marginals is necessary. It cannot rule out selection on unobserved states. We assume exact laws throughout, except in a separate finite-sample comparison.
+
+\bottom{An earlier DeepRoots experiment \cite{previous} observes one reading from each non-reference site jointly. Here we lose that cross-site observation and obtain a second local reading. Neither design includes the other.}
+
+\partpage{observations}{What the readings reveal}{02 \quad Sufficient information}
+Drop the site index temporarily. Both readings concern the same $(X,F)$. Flag $A_j$ selects $X$ if it is one and $F$ otherwise. The recorded value is
+\[
+ Y_j=E_j\big[A_j X+(1-A_j)F\big],\qquad j=1,2,
+\]
+where $E_j$ is a sign. The timing pair and error pair are independent of one another and jointly independent of the physical draw. Dependence \emph{within} each pair is allowed. No cross-site coupling of these pairs is observed.
+
+Write $u_j=\Pp(A_j=1)$ and $q_j=\E[E_j]$. Assume $0<u_j,q_j<1$ with every error cell positive. The timing cells can be zero. Define
+\[
+ p=\Pp(A_1=A_2=1),\quad d=u_1+u_2-2p,\quad \kap=\E[E_1 E_2].
+\]
+Here $d$ is the probability of different selections. Our two guarantees are
+\begin{align*}
+ \indT&:\quad p=u_1u_2 \qquad &&\text{independent timing},\\
+ \indE&:\quad \kap=q_1q_2 &&\text{independent errors}.
+\end{align*}
+For the main results require $\kap\ne0$ at each site. Its sign can be negative. The alternatives are inclusive. A \emph{named} guarantee tells us which one applies.
+
+\sub{From the physical rates to observable moments}
+Put $g_i=1-t_i$, $s_i=g_i(1-r_i)$. This retention is the probability of an inactive switch and a failed copy. In the final panel,
+\begin{align}
+ B_i&=\E[RF_i]=t_i+xg_i r_i,\nonumber\\
+ C&=\E[F_2 F_3]-B_2 B_3=(1-x^2)g_2g_3 r_2r_3>0. \label{eq:final}
+\end{align}
+Indeed $\E[RH_i]=xr_i$ and $\E[H_2H_3]=r_2r_3$. Expand the copies. By sign symmetry $\E[F_i\given R]=RB_i$ and $\E[F_2 F_3\given R]=\E[F_2 F_3]$. Thus $C$ is the residual covariance $\operatorname{Cov}(F_2,F_3\given R)=\operatorname{Cov}(RF_2,RF_3)$. Locally $\E[RX]=0$ and $\E[FX]=s$ by reuse of the inactive baseline. With $B=\E[RF]$ define
+\begin{align}
+ c_j&=\E[RY_j]/B=q_j(1-u_j), & a_j&=\E[FY_j]-c_j=s q_j u_j,\nonumber\\
+ T&=\E[RFY_1Y_2]/B=\kap(1-d), & V&=\E[Y_1Y_2]-T=s\kap d. \label{eq:obs}
+\end{align}
+When the flags agree, the product before errors equals one. Otherwise it equals $FX$. Multiplication by $RF$ changes the latter to $RX$, whose mean vanishes. This is the role of the fourth moment.
+
+\bottom{The italic $T$ in \pr{eq:obs} is an observable number. The upright $\indT$ is a restriction on two hidden flags. A positive gain $q_j$ means a correct reading with probability $(1+q_j)/2$.}
+
+\partpage{local}{One observable, two factors}{03 \quad A local inverse}
+\sub{Do the moments lose any information?}
+For a vector of $n$ signs $Z$ and a label $z$, expand
+\[
+ \Pp(Z=z)=2^{-n}\E\left[\prod_{j=1}^n(1+z_j Z_j)\right].
+\]
+Flipping the source and baseline signs together leaves the experiment invariant and reverses all observed signs. Hence odd products vanish. The three final pairs and each local table's six pairs and fourth moment suffice. Two final pairs occur again in the local tables. Equations \pr{eq:final} and \pr{eq:obs} therefore determine all 40 cells from $3+6+6=15$ numbers. Conversely the tables give those numbers directly. The sharing choice has disappeared. It changes no observable law.
+
+\sub{The calibration identity}
+Set $H=c_1a_2+c_2a_1>0$, $K=a_1a_2>0$ and $d_0=u_1+u_2-2u_1u_2>0$. Since $H=s q_1 q_2 d_0$,
+\begin{equation}
+ \psi=\frac{V}{H}=\lambda\theta,\qquad
+ \lambda=\frac{\kap}{q_1q_2},\qquad \theta=\frac d{d_0}. \label{eq:psi}
+\end{equation}
+Under $\indT$ we know $\theta=1$, so $\lambda=\psi\ne0$. Under $\indE$ we know $\lambda=1$, even when $d=0$. In general a specified nonzero $\lambda$ or a specified positive $\theta$ suffices if $\kap\ne0$.
+
+\statement{Proposition 1.}{For a compatible table and known $\lambda\ne0$, put $D_0=T/\lambda-c_1c_2$ and $E_0=V/\lambda-H$. The only possible retention is
+\[
+                  s=\frac{2K}{E_0+\sqrt{E_0^2+4D_0K}}.
+\]}
+
+\emph{Proof.} Substitute $q_j=c_j+a_j/s$ and $\kap=T+V/s$ into $\kap=\lambda q_1q_2$ to obtain $D_0s^2+E_0s-K=0$. Two positive algebraic roots need not give two explanations. In fact
+\[
+ D_0=q_1q_2(2p-u_1u_2),\quad E_0=2s q_1q_2(u_1u_2-p),\quad
+ 2D_0s+E_0=2s q_1q_2p\ge0.
+\]
+The square of the last expression equals the discriminant. Use $2K=s(2D_0s+2E_0)$ to obtain the displayed root, including the cases $p=0$ and $D_0=0$. Under $\indT$, $E_0=0$ and $s=\sqrt{K/D_0}$ even for negative $\kap$.\hfill$\square$
+
+\bottom{We use the physical sign of a derivative to select a branch. Discard a negative discriminant, a nonpositive denominator or a failed probability constraint on the next page.}
+
+\partpage{inverse}{From two retentions to five rates}{04 \quad Recovery and feasibility}
+\statement{Proposition 2.}{If one guarantee is named at each site and both error product means are nonzero, the three tables determine all five physical rates. If at least one guarantee holds at each site but its identity is unknown, at most four rate vectors are possible. A common unnamed guarantee at both sites allows at most two.}
+
+\emph{Proof.} Apply Proposition 1 locally. Put $b_i=1-B_i$ and
+\[
+ w_i=b_i-s_i=(1-x)g_i r_i,\qquad W=w_2w_3.
+\]
+By \pr{eq:final}, $W/C=(1-x)/(1+x)$. Thus
+\begin{equation}
+ x=\frac{C-W}{C+W},\quad g_i=s_i+\frac{w_i}{1-x},\quad
+ t_i=1-g_i,\quad r_i=1-\frac{s_i}{g_i}. \label{eq:inverse}
+\end{equation}
+Each named pair of choices gives at most one vector. There are four pairs of choices, or two if the same rule holds at both sites. Some may coincide or fail the checks below.\hfill$\square$
+
+\sub{Checks that are necessary and sufficient}
+First require probability tables with the stated sign symmetry and common overlapping margins, $0<B_i<1$, $C>0$ and $a_j,c_j>0$ locally. For each proposed pair of retentions require
+\begin{equation}
+ s_i,w_i>0,\quad 0<W<C,\qquad C<W+2B_iw_j\quad(i\ne j). \label{eq:cuts}
+\end{equation}
+Indeed $g_i=s_i+w_i/2+C/(2w_j)$, so the last inequalities say exactly that both $g_i<1$. At each site calculate
+\[
+ q_j=c_j+a_j/s,\qquad u_j=\frac{a_j}{a_j+c_js},\qquad
+ \kap=T+V/s,\qquad d=\frac{V}{s\kap}.
+\]
+Check $0<q_j,u_j<1$ and $\kap\ne0$. For $e,f=\pm1$ require $1+e q_1+ f q_2+ef\kap>0$. Dividing by four gives the error probabilities. The four timing probabilities $p,u_1-p,u_2-p,1-u_1-u_2+p$ with $2p=u_1+u_2-d$ are nonnegative exactly when
+\[
+ |u_1-u_2|\le d\le\min(u_1+u_2,\,2-u_1-u_2).
+\]
+Check the asserted restrictions directly. Conversely draw the recovered pairs independently of the physical variables and of each other. The expansion on \pg{local} gives the supplied observations. This proves sufficiency. If allowing $\kap=0$, require $T=V=0$ and choose any admissible timing coupling.
+
+\bottom{These conditions determine a set of rates from ideal tables. They cannot certify common sampling or independence in real materials. Cross-site coupling of the reporting mechanisms is outside the observations.}
+
+\partpage{transfer}{Any two compatible vectors can match}{05 \quad Main theorem}
+Fix a final law $\F$ and write $\A(\F)$ for all strictly interior physical rate vectors realizing it. For a binary pair with cell probabilities $P_{ab}$ and positive marginal masses $P_{a+},P_{+b}$ define its largest relative departure
+\[
+ \Delta(P)=\max_{a,b}\left|\frac{P_{ab}}{P_{a+}P_{+b}}-1\right|.
+\]
+Each pair uses \emph{its own} marginals. We do not require the same marginals across explanations.
+
+\statement{Theorem 1.}{Choose \emph{any} two vectors in $\A(\F)$ and any $\eps>0$. There are readings making all three tables equal, with $\indT$ at both sites for the first vector and $\indE$ at both sites for the second. Every timing and error table has positive cells and $\Delta<\eps$. Every error cell exceeds $1/12$, the gains lie in $(1/8,3/8)$ and the error products are positive. All early probabilities can be made smaller than $\eps$. Either sharing choice works.}
+
+\sub{A construction for one site}
+Let $s,s'$ be the two retentions and set $k=s/s'>0$. Choose $q=1/4$ and $0<e<1/2$ small. Write
+\[
+ d=2e(1-e),\qquad h=1+(k-1)e,\qquad z=1+(k-1)d,\qquad v=ke/h .
+\]
+Both readers have equal marginals within each explanation. The following parameters specify their binary tables completely.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & Early probability & Discordance & Gain & Error product mean\\
+\midrule
+First, $\indT$ & $e$ & $d$ & $q$ & $q^2h^2/z$\\
+Second, $\indE$ & $v$ & $d'=kd/z$ & $qh$ & $q^2 h^2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The single-report moments agree because $qh(1-v)=q(1-e)$ and $s'qh v=s q e$. The product means differ by a factor of $z$, and $z(1-d')=1-d$ while $s'zd'=sd$. Thus both joint summaries $T,V$ agree as well.
+
+At each site perform this construction separately, using the same sufficiently small $e$. Both vectors already give $\F$. Since no panel links the sites' readings, the equal local summaries imply equal probabilities for all 40 labels.
+
+\bottom{The order of choices matters. The physical vectors and $\F$ are fixed before we construct the reports. The two \emph{local} tables can depend on the pair and the tolerance. The construction does not put every vector under a single observation.}
+
+\partpage{four}{Four answers for one observation}{06 \quad Positivity and attainment}
+\sub{Finishing the proof of Theorem 1}
+As $e$ decreases to zero, $h,z\to1$ and $v\to0$. For small $e$ both timing marginals in the second explanation satisfy $v\le1/2$. Start from their independent table. Add $v(1-v)(1-h^2/z)$ to each diagonal cell and subtract it from each off-diagonal cell. This gives discordance $2v(1-v)h^2/z=kd/z$ as required.
+
+The identity $z-h^2=(1-k^2)e^2$ gives the maximum relative departures from the smallest product cells $v^2$ and $(1-q)^2/4$,
+\begin{equation}
+ \Delta_{\rm time}'=\frac{|1-k^2|e(1-e)}{kz},\qquad
+ \Delta_{\rm err}=\frac{q^2|1-k^2|e^2}{(1-q)^2z}. \label{eq:departures}
+\end{equation}
+The other two departures are zero. These expressions tend to zero for any fixed $k>0$, including $k>1$. Taking them below one ensures positivity. The smallest error cell tends to $9/64$, hence exceeds $1/12$ for small $e$. Both gains tend to $1/4$. All claims follow by choosing $e$ sufficiently small for the two sites.\hfill$\square$
+
+Given $(R,F)$ and the latent selections and signs, each pair of outputs requires one particular error pair. Thus each local mass exceeds the corresponding $(R,F)$ marginal divided by twelve. For fixed $\F$ this gives a positive floor. The final table is positive because every switch and copy can fail.
+
+\sub{Attaining the four-vector bound}
+Take $B_2=B_3=1/2$, $C=1/8$, starting retentions $1/4$ and ratios $k_2=3/4$, $k_3=4/5$. Select either row on \pg{transfer} at each site. Every $w_i$ is between $1/6$ and $1/4$, so \pr{eq:cuts} holds. From \pr{eq:inverse},
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+Site 2 & Site 3 & $x$ & $r_2$ & $r_3$ & $t_2$ & $t_3$\\
+\midrule
+$\indT$ & $\indT$ & $\mathbf{1/3}$ & $3/5$ & $3/5$ & $3/8$ & $3/8$\\
+$\indT$ & $\indE$ & $\mathbf{5/11}$ & $11/17$ & $11/21$ & $7/24$ & $11/32$\\
+$\indE$ & $\indT$ & $\mathbf{1/2}$ & $1/2$ & $2/3$ & $1/3$ & $1/4$\\
+$\indE$ & $\indE$ & $\mathbf{3/5}$ & $5/9$ & $3/5$ & $1/4$ & $7/32$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All four vectors share one law for each sufficiently small $e$. Every cell exceeds $1/96$ since the smallest final mass is $3/64$ and the smallest $(R,F_i)$ mass is $1/8$. The common-rule bound is attained by the first and last rows. No row obeys both restrictions at a single site because $1-k_i^2>0$ and $e>0$ in \pr{eq:departures}.
+
+For example, at $e=1/2$ and site 2, the two early probabilities within the first explanation are both $1/2$. In the second they are both $3/7$. The largest timing departure is $1/6$, while the largest error departure is $1/72$. The same four reference rates persist as both departures go to zero.
+
+\bottom{The four rows work for every $0<e\le1/2$. In \pr{eq:departures}, $v\le e$, $z\ge(1+k)/2$, the timing departure is at most $1/6$ and the error departure at most $1/72$. Error masses exceed $1/12$ since the gains are at most $1/4$ and error products are positive and at most $1/16$.}
+
+\partpage{interval}{Remove both guarantees}{07 \quad The example in full}
+Keep the law on \pg{four} with $e=1/2$. The smallest observed probability is $341/16384$. Can we infer anything more about $x$ from the two local tables if neither independence is required?
+
+\statement{Proposition 3.}{In this example the attainable interval for $x$ is exactly $(0,\sqrt{2/3})$. Even the full three tables allow every value that the final table alone allows. The endpoints are excluded.}
+
+\sub{The final law gives a necessary bound}
+Take $0<W<C=1/8$. Both copy constraints in \pr{eq:cuts} require $C<W+w_i$. The smaller weight is at most $\sqrt W$, so $C<W+\sqrt W$. Conversely equal weights $\sqrt W<1/2$ work whenever this last inequality holds. With $W=C(1-x)/(1+x)$ the condition becomes $x^2<2/3$, since $(C-W)^2<W$. The strict physical model also requires $x>0$.
+
+\sub{The two local tables impose no further cut}
+For any such $x$ set $s_2=s_3=s=1/2-\sqrt W$. Then $1/8<s<1/2$. At each site the original $\indT$ row has $c_j=1/8$, $a_j=1/32$, $0<T<1/32$ and $V=T/4$. To reproduce it at the new retention, set
+\[
+ u_1=u_2=u=\frac{1}{1+4s},\qquad q_j=\frac18+\frac{1}{32s},\qquad
+ d=\frac1{1+4s},\qquad \kap=T\left(1+\frac1{4s}\right).
+\]
+The gains are below $3/8$ and $0<\kap<3/32$, so all four error atoms are positive. The timing cells are $u/2,u/2,u/2,1-3u/2$. They are positive because $u<2/3$. This realizes the given law for every interior $x$.\hfill$\square$
+
+The same ideal tables thus give exactly four reference rates with the sitewise disjunction and a full interval without it. Nothing in the probability labels changed. The difference is entirely in the permissible measurement mechanisms.
+
+\sub{A diagnostic that can mislead}
+Even $\psi=1$ at both sites does not certify either independence. In the construction on \pg{transfer} with $k<1$ replace the first product mean by $q^2$ and the second by $zq^2$. The single moments stay fixed and the joint moments scale equally on both sides. Now the first explanation has both guarantees, while the second has neither because $h^2\ne z$. For small $e$ the cells remain positive. The two explanations still agree.
+
+\bottom{The diagnostic uses another pair of tables. The interval above refers to the original four-answer law. The companion gives a general projection method and tests rational membership with exact arithmetic.}
+
+\partpage{risk}{A sharp cost of an unnamed rule}{08 \quad Decision risk}
+A table that leaves just two answers can be highly informative. How well can one do \emph{uniformly} over the possible tables? Supply the investigator with the fixed final law $\F$ for free. Let
+\[
+ \mathcal X(\F)=\{x:(x,r_2,r_3,t_2,t_3)\in\A(\F)\},\qquad
+ L=\inf\mathcal X(\F),\quad U=\sup\mathcal X(\F).
+\]
+Assume this set is nonempty. Estimate $x$ under expected absolute loss. For an estimator $\widehat x$, let the risk at an explanation be $\E|\widehat x-x|$, including any randomization by the estimator.
+
+\statement{Corollary 1.}{At any fixed positive relative tolerance on every timing and error table, suppose the same unnamed guarantee holds at both sites. Even given all three exact tables, the smallest possible worst-case risk over the permitted explanations is $(U-L)/2$. The same holds if the unnamed choice is site-specific.}
+
+\emph{Proof.} The constant $(L+U)/2$ gives the upper bound. For a lower bound, choose feasible vectors with reference rates arbitrarily close to $L$ and $U$. By Theorem 1 they extend to identical observed laws. The estimate has the same distribution in both cases. By the triangle inequality, the sum of the two risks is at least the gap. Take the supremum over models, then the infimum over estimators.\hfill$\square$
+
+For one particular table the corresponding midpoint uses the extreme feasible \emph{remaining} rates. For the four rows on \pg{four} the cost is $2/15$ when all four choices are permitted, since $(3/5-1/3)/2=2/15$. This is smaller than the uniform cost $\sqrt{2/3}/2$ over the final law on \pg{interval}. With a named guarantee at each site the risk on compatible exact tables is zero. The class with both guarantees is a subset. It excludes this four-answer example.
+
+\sub{Finite observations even with both guarantees}
+Suppose instead there are $n$ independent local observations in total, each with two readings, and any fixed number of independent final observations. Without a lower limit on early probabilities the same worst-case value persists even with both guarantees. Use the extreme pair as before. Give both sides independent timings of probability $e$ and independent errors with gains $1/4$. Couple the final signs exactly across the two experiments, sampling the respective hidden variables conditional on these signs. Use common flags and errors. With probability $(1-e)^{2n}$ all readings select final and the samples agree. Couple any estimator randomization too. The two risks sum to at least that probability times the gap. Send $e$ to zero at fixed $n$ and approach the extreme rates.
+
+\bottom{The finite-sample designs may change with $n$. Their population tables need not agree. The exact-table result uses indistinguishable laws. Both arguments use the standard two-point lower-bound method \cite{yu}.}
+
+\partpage{converse}{Which probabilities have to shrink?}{09 \quad A converse}
+The construction makes early reports rare. Is that necessary? At one site consider two explanations giving the same summaries. Assume the first has independent timings and $\kap\ne0$. Call its retention $s$, early probabilities $u_1,u_2$ and discordance $d$. Use $s',v_1,v_2,d'$ on the other side and let $\Delta$ be the second timing table's relative departure. Define
+\[
+ k=s/s',\quad \rho=\min(k,1/k),\quad h_j=1+(k-1)u_j,\quad z=1+(k-1)d.
+\]
+\statement{Lemma 1.}{Even without an error independence assumption on the second side,
+\[
+  (1-\rho^2)\max(u_1,u_2,v_1,v_2)\ \le\ 2\Delta .
+\]}
+
+\emph{Proof.} Equality of the two singles at each reading gives $q'_j=q_j h_j$ and $v_j=k u_j/h_j$. The two joint summaries imply $\kap'=z\kap$ and $d'=kd/z$. Put $d_v=v_1+v_2-2v_1v_2$ and $\ell(y)=\min(y,1-y)$. Direct substitution gives
+\[
+ d_v=\frac{kd}{h_1 h_2},\qquad h_1h_2=z-(1-k^2)u_1u_2,\qquad
+ 2\Delta=\frac{|d_v-d'|}{\ell(v_1)\ell(v_2)} .
+\]
+The last identity follows because all four absolute cell discrepancies equal $|d_v-d'|/2$. To see the scale, subtract the two discordances and use $u_1u_2/(h_1h_2)=v_1v_2/k^2$. This gives
+\[
+         d_v-d'=d'\frac{z-h_1h_2}{h_1h_2}
+                 =d'\frac{(1-k^2)v_1v_2}{k^2}.
+\]
+Write $M_j=v_j/\ell(v_j)\ge1$. Then
+\begin{equation}
+ 2\Delta=\frac{|1-k^2|}{k^2}\ d'M_1M_2. \label{eq:local}
+\end{equation}
+
+\strong{If $k\ge1$,} the larger probabilities are $v_j$ and $h_1h_2\ge z$, so $d'\ge d_v$. For either $j$, $d_v$ is a convex combination of $v_j$ and $1-v_j$. Thus $d'M_j\ge\ell(v_j)M_j=v_j$. Substitution in \pr{eq:local} proves the claim.
+
+\strong{If $k\le1$,} the larger probabilities are $u_j$, $z\le1$ and $d'\ge kd$. Similarly $d\ge\ell(u_j)$. Because
+\[
+ h_j\ell(v_j)=\min(k u_j,1-u_j)\le\ell(u_j),
+\]
+we have $d'M_j\ge k h_j v_j=k^2 u_j$. This proves the other case.\hfill$\square$
+
+If $|s-s'|\ge g>0$, then $1-\rho^2\ge g$ since both retentions are below one. All four early probabilities must therefore tend to zero when $\Delta$ does. The conclusion is local to a site where the retentions stay separated.
+
+\bottom{The converse compares a known timing-independent explanation with an arbitrary rival under a relative timing bound. Individual gains need no positive lower bound beyond strict positivity.}
+
+\partpage{bound}{One early margin per changed site}{10 \quad A stability theorem}
+Now compare any two explanations of the same three tables under the sitewise disjunction. At a site where retentions differ, the same named condition cannot hold in both explanations by Proposition 1. One must have independent timings and the other independent errors. The choice may reverse at the other site.
+
+\statement{Theorem 2.}{Suppose that at every changed site at least one of the four early probabilities in the two explanations is at least $m>0$. There, in the error-independent explanation, require relative timing departure $\Delta\le\eps$ with $\eps\ge0$. Write
+\[
+ a=\sqrt{\max(0,1-2\eps/m)},\quad \delta=1-a,\quad P=(1-B_2)(1-B_3).
+\]
+Then the reference probabilities satisfy
+\[
+             |x-x'|\le\min\left\{1,\frac{2\delta P}{C+\delta P}\right\}.
+\]}
+A sufficient design rule is to require at least one early probability above the floor in every admissible model at each site. Neither the identity of that reading nor both early probabilities need to be known. The theorem itself uses the weaker pairwise condition.
+
+\emph{Proof.} Lemma 1 implies $s'_i\ge a s_i$ and $s_i\ge a s'_i$, with both inequalities automatic at unchanged sites. Suppose $W'\ge W$. With $b_i=1-B_i$,
+\begin{align*}
+ W'&=(b_2-s'_2)(b_3-s'_3)\le (b_2-a s_2)(b_3-a s_3)\\
+   &=\delta P+a W-a\delta s_2s_3 .
+\end{align*}
+Thus $0\le D_W=W'-W\le\delta P$. From \pr{eq:inverse},
+\[
+ |x-x'|=\frac{2C D_W}{(C+W)(C+W')}
+   \le\frac{2D_W}{C+D_W}\le\frac{2\delta P}{C+\delta P}.
+\]
+Exchanging the explanations covers the opposite order. Both rates lie in $(0,1)$.\hfill$\square$
+
+\sub{How to read the bound}
+For $\eps/m\to0$, $\delta=2\eps/[m(1+a)]$ and the upper bound is at most $(2+o(1))\eps P/(mC)$. Thus the remaining ambiguity is at most linear in the tolerance at fixed $m$ and fixed positive $C/P$. An additional limit on error dependence is unnecessary for this upper bound. Across varying final laws the factor $2$ is sharp, as shown on \pg{sharp}.
+
+\bottom{The theorem concerns a set of rates that give identical population tables. It supplies neither a confidence interval for an estimated table nor a certificate that historical documents meet the assumptions.}
+
+\partpage{covariance}{The role of residual covariance}{11 \quad Two exact comparisons}
+Keep $B_2=B_3=1/2$, $w_3=1/4$ and use identical independent timings and errors at site 3 with early probabilities $1/2$ and gains $1/4$. At site 2 take the construction on \pg{transfer} with $e=1/2$. For $3/4\le k<1$, every early probability is at least $3/7$. The departures in \pr{eq:departures} simplify to $(1-k)/(2k)$ for timing and $(1-k)/18$ for errors. Write $\Delta$ for the larger, the timing departure.
+
+\includegraphics[width=\linewidth]{gap.pdf}
+
+\sm{\textbf{The two curves use positive departures.} Open circles mark limits. Dots mark selected rational checks. For every point, the two explanations agree on their entire observed distribution. Changing position on a curve can change that distribution.}
+
+\sub{With fixed residual covariance, a linear gap}
+Keep $C=1/8$. Set $s_2=1/4$ versus $s'_2=(1+b)/4$ for $0<b<1/3$. Then $w'_2=(1-b)/4>1/6$ and $k=1/(1+b)$. The strict cuts in \pr{eq:cuts} hold on both sides. We have $\Delta=b/2$. The two reference rates are $1/3$ and $(1+b)/(3-b)$, giving
+\[
+ |x-x'|=\frac{4b}{3(3-b)}=\frac{8\Delta}{3(3-2\Delta)}.
+\]
+This rules out a general bound of order smaller than linear at fixed final information.
+
+\sub{With vanishing residual covariance, a fixed gap}
+For $0<C\le1/8$, take $w_2=2C$ and $w'_2=4C/3$. Their products with $w_3$ are $C/2,C/3$, and $C$ is below both site weights, so \pr{eq:cuts} holds. Then
+\[
+ k=\frac{1/2-2C}{1/2-4C/3},\qquad \Delta=\frac{2C}{3(1-4C)},\qquad
+ x=1/3,\quad x'=1/2 .
+\]
+As $C\to0$, $\Delta\to0$ while the gap stays $1/6$. The ordinary covariance of $F_2,F_3$ tends to $1/4$. Every local observed cell still exceeds $1/96$ and every final cell is at least $1/32$.
+
+\bottom{Here $P=1/4$ throughout. With only these margins a coefficient of smaller order than $1/C$ cannot control a bound linear in $\Delta$. The examples change physical rates, never the observation protocol.}
+
+\partpage{sharp}{A sharp coefficient across final laws}{12 \quad The upper bound examined}
+The next sequence approaches the leading coefficient $2$ in Theorem 2. Here the final law varies and some observed cells become rare.
+
+\sub{Unequal early probabilities}
+Start with independent timing probabilities $u_1,u_2$ and gains $q=1/4$. For any $k=s/s'>0$ use the symbols on \pg{converse}. Give the first explanation error product $q^2h_1h_2/z$. Give the second independent errors of gains $qh_j$, early marginals $v_j=k u_j/h_j$ and discordance $kd/z$. The same identities as on \pg{transfer} give equal summaries whenever the two tables are feasible. In particular $q h_j(1-v_j)=q(1-u_j)$ and $s' q h_j v_j=s q u_j$.
+
+\sub{A sequence approaching the coefficient}
+For $0<t\le 1/8$ choose the following physical quantities, using $t$ as a scale distinct from the copy rates $t_i$,
+\[
+ B_2=\tfrac12,\quad B_3=1-t,\quad C=w_2=t^2,\quad
+ w'_2=\frac{3t^2}{2+2t^2},\qquad w_3=w'_3=t(1-t).
+\]
+Both products are below $C$ and all weights are between zero and their $b_i$. The remaining strict cuts follow from $2B_2w_3>C$ and $2B_3w_2>C$ with $w'_2>w_2$. Since
+\[
+ W/C=t(1-t),\qquad W'/C=\frac{3t(1-t)}{2+2t^2},
+\]
+equation \pr{eq:inverse} gives $|x-x'|/t\to1$.
+
+At site 3 use the same independent readings as on \pg{covariance}. At site 2, $k=1+t^2$. Set $u_1=m=1/4$, $u_2=t$. Then $d=1/4+t/2$. Both $v_j<1/2$ and $v_1\ge m$. By \pr{eq:local}, the maximum timing departure is
+\[
+ \eps=\Delta=\frac{(k^2-1)d}{2kz}<t^2,\qquad \frac{\Delta}{t^2}\longrightarrow\frac14.
+\]
+This also verifies timing positivity by comparison with the product cells. The first error departure is $(k^2-1)u_1u_2/(9z)$, smaller by the factor $2ku_1u_2/(9d)<1$. All gains lie in $(0,1/3)$. With $P=t/2$ the scaling term $\eps P/(mC)=2\eps/t$ is asymptotic to $t/2$, giving
+\[
+              \lim_{t\downarrow0}\frac{|x-x'|}{\eps P/(m C)}=2.
+\]
+For a strict tolerance take $(1+t)\Delta$ with the same limit.
+
+\bottom{The coefficient is sharp uniformly over the stated class. Since $B_3\to1$, this calculation leaves open the best coefficient with a separate fixed lower bound on every observed probability.}
+
+\partpage{pitfalls}{What a second reading cannot certify}{13 \quad Checks on the assumptions}
+\sub{Small correlation can conceal a rare event}
+At site 2 take $s=1/4$ versus $s'=1/3$, hence $k=3/4$. Fix $B_i=1/2$, $C=1/8$ and $s_3=1/4$. Throughout this page give site 3 independent timings and independent errors as on \pg{covariance}. The reference gap is $1/6$. Use the unequal construction on \pg{sharp} with $(u_1,u_2)=(1/2,e)$ and $0<e\le1/2$. The first side has error product $(1-e/4)/16$. The second has independent errors with gains $7/32,(4-e)/16$, and
+\[
+ v_1=3/7,\quad v_2=v=\frac{3e}{4-e},\quad p'=v/2,\quad d'=3/7 .
+\]
+All cells are positive since $v\le3/7$ and the first error departure is $e/36$. The timing covariance on the second side is $v/14$. Consequently
+\[
+ \operatorname{Corr}(A'_1,A'_2)=\frac18\sqrt{\frac{e}{1-e}}\longrightarrow0,
+ \qquad \frac{p'}{v_1v_2}=\frac76 .
+\]
+The maximum relative timing departure stays $1/6$. The first error correlation also goes to zero. One early probability on each side stays above $2/5$. Thus a correlation bound alone cannot replace the relative bound in Theorem 2.
+
+\sub{A zero product defeats independent timing}
+Keep those physical choices. At site 2 let both readers have the same $(u,q)$ within each explanation. Use $(1/2,1/4)$ in the first and $(3/7,7/32)$ in the second. The singles $c_j,a_j$ match. Set $\kap=0$ on both sides and use independent timings. The error tables remain strictly positive, but $T=V=0$ for both retentions. This explains the nonzero condition in Proposition 1 and Lemma 1.
+
+\sub{A repeated witness can share its stage}
+With the same singles let the two timing flags always agree in each explanation. Choose $\kap=1/16$ on each side. Both give $T=1/16,V=0$ and the error tables are positive. Shared timing with uncalibrated errors supplies no guarantee of recovery. If errors are known to be independent, Proposition 1 covers even this timing pattern.
+
+Now omit the second report at site 2. Keep the first report with the same $(u,q)$ in each respective explanation. Draw the unseen timing flag and error sign independently of one another, the physical draw and the first flag and error. The reports can still share an underlying sign. Both guarantees hold at both sites. The reduced observations agree despite the different rates.
+
+\bottom{All the counterexamples use random signs and population probabilities. They provide controls on the assumptions. They supply no empirical estimates of copying or transcription error.}
+
+\partpage{prior}{What follows from earlier methods?}{14 \quad Attribution}
+\sub{A classical mixture behind the local calculation}
+Consider the signs $Z=RF$, $L=FX$ and $J_j=FY_j$. Of these only $L$ is hidden. Global sign symmetry makes $F$ fair and independent of $(Z,J_1,J_2)$. Also $\E[ZL]=\E[RX]=0$, so
+\[
+ \E[L\given Z=z]=\frac{s}{1+Bz},\qquad J_j=E_j L^{A_j}.
+\]
+Conditional on $L$, the report pair is independent of $Z$. Conditional on $Z=z$ the means of $J_j$ are $c_j+a_j/(1+Bz)$, and their product moment is $T+V/(1+Bz)$. Thus the two observed distributions of $(J_1,J_2)$ given $Z$ are different mixtures of two common component tables. They lie on a line, familiar from diagnostic testing and finite mixtures \cite{hui,jones,henry}. Here $\E[ZL]=0$ locates the midpoint of the component tables on that line. The scale depends on $s$.
+
+\sub{Why the timing case reduces to an established theorem}
+Under $\indT$ and $\kap\ne0$, equation \pr{eq:psi} gives $\lambda=\psi$. Conditional on $L$,
+\[
+ \E[J_1J_2\given L]=\lambda\,\E[J_1\given L]\,\E[J_2\given L].
+\]
+In each observed $Z$ stratum keep the two means and divide the product moment by $\psi$. This observable operation yields exactly the tables generated by independent errors of unchanged means. It therefore gives valid probabilities under the assumptions, even when $\psi<0$.
+
+The corrected indicators $Z,J_1,J_2$ are independent given $L$. Their class mean differences are $-2Bs/(1-s^2)$ and $2q_j u_j$, respectively, all nonzero. Their two-column probability matrices have full rank. Bonhomme, Jochmans and Robin's identification theorems \cite{bjr} now give the components and weights up to permutation. Larger report means label $L=+1$, and its weight gives $s$. The correction and reduction are our deductions. This route credits the existing identification result. Under $\indE$ alone the class $L=-1$ can still have dependent readings.
+
+\sub{Uncertain assumptions}
+Taking unions over alternative restrictions is an established idea \cite{li}. Unknown valid instruments also lead to competing candidate values \cite{kang}. Product identities for independent sign sources are familiar in weak supervision \cite{fu}. These examples caution against treating the general idea of ambiguity as new. Our specific results match any two preselected physical vectors on one fixed final table, with relative cell control, and bound what remains under one early margin per changed site.
+
+\bottom{We found no verified equivalent of this entire statement in the sources examined. The comparison is selective. Equivalent formulations may exist. No claim of mathematical priority follows.}
+
+\partpage{verification}{How to check the result}{15 \quad Scope and reproducibility}
+\sub{What a historical witness would have to supply}
+Two people transcribing one document may share a date, a textual layer and a base transcription. Houghton \cite{houghton} describes how readers can share a failure to correct a base text. Faulkner \cite{faulkner} discusses the effect of copying practices on the timing of written evidence. These observations motivate a distinction between a reading decision and a shared witness. They supply no calibration for this model.
+
+Before using a repeated report, document its source and textual layer, preserve the separate first readings and record which aids or normalizations were shared. Establish what the reference, the two stages, the final observation and an independent sampling unit mean. Check who could enter each panel. If the timing or error guarantee has no independent justification, report the compatible alternatives. No linguistic sample enters this study and no inference about common ancestry follows.
+
+\sub{What the companion checks}
+From the accompanying directory use Python 3.11 or later. The first command uses only the standard library. The second needs the pinned Lean installation and compiled dependencies described in the guide.
+\begin{quote}
+\small\ttfamily
+python3 -IB check.py -{}-cells\\
+python3 -IB proof/build.py -{}-packages "\$LEAN\_PACKAGES"
+\end{quote}
+\strong{Exact arithmetic.} A primitive enumeration of fair signs and weighted switches agrees with a separate expansion of all 40 probabilities. The checks include the four answers at five scales, unequal retentions in both directions, strict and weak feasibility boundaries, and the timing and residual covariance examples. The general projection algorithm and its assumptions are documented separately.
+
+\strong{Lean 4.28.0.} Ten modules connect finite draws to the observable moments and check named recovery, the universal transfer, the four-entry bound and its attainment, Lemma 1 and Theorem 2. The audit checks eight type contracts, the axiom dependencies of 44 named declarations and all 591 local declarations. Only \ns{propext}, \ns{Classical.choice} and \ns{Quot.sound} occurred. A fresh kernel replay checks the proof terms. The toolchain and installed library binaries are trusted.
+
+The formal construction uses small timing odds and adjusts gains in both explanations. It proves the same existence results with a different family of local tables. The projection, decision risk, limiting sharpness, empirical interpretation and correctness of the Python programs are outside that formal claim.
+
+\bottom{DeepRoots prepared this note, its proofs and its software with AI assistance. Separate internal agent reviews and replays do not constitute human peer review. No personal or linguistic data are distributed.}
+\input{references.tex}
+\end{document}
